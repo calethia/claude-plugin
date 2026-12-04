@@ -1,0 +1,167 @@
+# Changelog
+
+All notable changes to the Calethia Claude Code plugin. Versions follow semver; the
+current version lives in `.claude-plugin/plugin.json`.
+
+## 0.9.0
+
+- The plugin installs from the public marketplace repository `calethia/claude-plugin` (CAL-3072).
+  Run `/plugin marketplace add calethia/claude-plugin`, then `/plugin install calethia@calethia`.
+  The docs archive download and its login step are removed. `/plugin marketplace update calethia`
+  gets the latest version.
+
+## 0.8.0
+
+- `calethia:write-policy` documents the Slack workspace model (CAL-2973). `workspaces()` returns every
+  workspace of a connection, `enterprise_id()` names the Enterprise Grid organization, and the
+  one-workspace reads raise `multiple_workspaces` on an Enterprise org install.
+- `calethia:write-policy` documents the `calethia.auth0` facade, public models, resource types,
+  read-only connection scopes, and unavailable states. The reference explains the excluded tenant-member
+  and end-user populations, lists the six defaults, and shows a public-API idle-session policy.
+- `calethia:write-policy` documents the `calethia.digitalocean` facade, its eleven reads, public models
+  and fields, resource types, token scopes, and unavailable reasons. The reference lists the five
+  defaults and shows a tag-scoped Kubernetes policy. It states the data limits: no team members,
+  no Spaces, no database encryption field, and no credential material.
+
+- The plugin registers the Calethia MCP server (CAL-799). The manifest starts
+  `calethia mcp serve` and passes `CALETHIA_API_KEY` and `CALETHIA_API_URL` from the
+  environment that starts Claude Code. The README explains the `calethia[mcp]` install, the
+  key scopes, and the `/mcp` check. A shell that already exports both variables, for example
+  for `calethia tickets`, connects the server after the upgrade. Each tool that the key's
+  scopes admit then becomes available, including the write tools of a key with a write scope.
+- `calethia:evaluate-results` reads live findings with the `list_findings` and `get_finding`
+  tools, and evidence with the `list_evidence` and `get_evidence` tools, when the server is
+  connected. Without the server, or when a tool is absent or fails, the skill uses
+  `calethia run` output and names the missing scope.
+- `calethia:write-policy` suggests framework mappings from the `list_frameworks`,
+  `list_controls`, and `get_control` tools. The new `mcp.md` companion file closes a narrative
+  control with the `link_document` or `generate_document` tool, and describes the read-only
+  state of a key without `documents:write`. The reference no longer calls documents
+  platform-only.
+- `calethia:write-framework` checks slugs and suggests CCF mappings with the same tools, and
+  links a document to a custom framework.
+
+## 0.7.0
+
+- The `calethia.ai` guidance documents the per-policy run caps (CAL-784): `max_calls` on
+  `AiRequirement`, the token and per-call timeout caps, `AiCapExceededError`, the
+  `cap_exceeded` failure reason, and the `estimated` and `cap_exceeded` fields of `ai_usage`.
+- `calethia:write-policy` teaches AI questions with `calethia.ai` in the new `ai.md` companion
+  file: the `@policy(ai=AiRequirement(...))` declaration, `ai.ask` and `ai.interpret` with a frozen
+  observation schema, the reserved `confidence` and `cited_region` fields, the `min_confidence`
+  review gate, the `ai:` config section and provider keys, and a unit test with a fake client.
+  A worked example reads a settings toggle from a screenshot, and the Python code decides the
+  verdict. The reference gains a `calethia.ai` section, the `ai=` decorator parameter, and the
+  `needs_review` finding helpers. An SDK test lints and runs the example and its unit test.
+- `calethia:fix-policy` triages AI results: a `needs_review` finding below the confidence
+  threshold, the fixed reasons of an `AI interpretation failed` error, `AiNotConfiguredError`,
+  a missing provider key, and `ObservationSchemaError`. The skill never lowers `min_confidence`
+  to clear NEEDS_REVIEW. The run status list now names TIMEOUT and NEEDS_REVIEW and exit code `3`.
+- `calethia:evaluate-results` explains AI `needs_review` findings, the `ai_interpreted` record
+  on a finding, and the AI usage section and JSON `ai_usage` field of `calethia run`.
+- `calethia:write-policy` documents the `calethia.datadog` facade: its reads, models, resource types,
+  the scoped application key, the site binding, the join-only email field, and the fail-closed reason codes.
+  The reference lists the five Datadog default policies and states that the SAML policy depends on the
+  org settings read path. An SDK test executes the SAML user-creation example and checks each documented name.
+
+- `calethia:evaluate-results` documents the NEEDS_REVIEW status (CAL-701). The skill keeps these
+  findings out of the pass and fail groups, reports each finding's `reason`, and lists exit code `3`.
+  The `calethia:write-policy` reference lists NEEDS_REVIEW and TIMEOUT as overall statuses.
+
+- `calethia:write-policy` documents the `calethia.zendesk` facade: its reads, models, resource types,
+  OAuth scopes, the administrator authorizer, the Enterprise plan gate, and the fail-closed reason codes.
+  The reference lists the six Zendesk default policies and states that remediation ticketing is outside
+  the provider. An SDK test executes the password lockout example and checks each documented name.
+
+- `calethia:write-policy` documents `calethia.zoom` operations, models, connection requirements,
+  unavailable data, and shipped examples. An SDK drift test executes the guarded two-factor example.
+
+- `calethia:write-policy` documents the Azure context, service modules, typed models,
+  and precomputed properties. The reference includes the shipped HTTPS policy with SOC 2
+  and ISO 27001 mappings. Connection guidance covers Reader access, management-plane scope,
+  service principal secrets, and workload federation. SDK tests guard every documented Azure symbol.
+
+- `calethia:write-policy` documents the `calethia.jamf` facade: `list_computers`, the
+  `Computer` fields, `ResourceTypes.Jamf.COMPUTER`, and the rule that unknown data never
+  passes. A worked example fails a computer with an unknown screen lock idle time. The
+  reference lists the four Jamf Pro default policies with their parameters and defaults.
+  `calethia:fix-policy` and `calethia:evaluate-results` explain Jamf Pro unknown data. An
+  SDK test executes the example and checks each documented name against the SDK.
+- `calethia:write-policy` documents Intune read operations, models, permissions, and
+  default policy mappings. The worked encryption example rejects stale device posture
+  and unavailable collections. An SDK test executes the documented example.
+- `calethia:write-policy` documents the `calethia.jira` facade: its read operations,
+  models, account permissions, and the `not_evaluated` rule for an unreadable domain.
+  The skill states that an evidence-only Jira connection uses a read-only credential,
+  and that ticket delivery on the same connection needs write access. The reference
+  lists the five Jira default policies and the two change-link policies with their
+  framework tags. A worked example links merged GitHub pull requests to Jira issues. An
+  SDK test executes the example and compares the tables with the SDK.
+- `calethia:write-policy` documents the `calethia.deel` facade: its imports, the `Person`
+  fields, the read-only token scopes, the data limits, and the errors for an unavailable
+  roster. The reference lists the three Deel lifecycle policies with their framework tags
+  and shows the complete onboarding policy. An SDK test executes the example and compares
+  the tables with the SDK.
+- `calethia:write-policy` documents the `calethia.gusto` facade: its imports, the `Employee`
+  fields, the read-only OAuth scopes, the data limits, and the errors for an unavailable
+  roster. The reference lists the three Gusto lifecycle policies with their framework tags
+  and shows the complete onboarding policy. An SDK test executes the example and compares
+  the tables with the SDK.
+- `calethia:write-policy` documents the `calethia.entra` facade: the module table for
+  users, groups, roles, Conditional Access, and applications, the Entra ID P1 and P2
+  license gate of each dataset, and the `DatasetUnavailableError` fields. A worked
+  example records an unavailable dataset as ERROR and never as a pass. The reference
+  lists the eleven Entra ID default policies with their framework tags.
+  `calethia:fix-policy` and `calethia:evaluate-results` explain an Entra ID error that
+  names a license or a permission. An SDK test executes the example and checks each
+  documented name against the SDK.
+
+## 0.6.0
+
+- `calethia:write-policy` documents the `calethia.slack` facade: its read operations,
+  model fields, `DatasetUnavailableError` handling, and the plan-tier rule that
+  unavailable data never passes. The reference lists the five Slack default policies
+  with their ids, framework tags, and the token or plan that each one needs.
+- Records the `calethia:write-policy` PagerDuty guidance that landed after 0.5.0: the
+  `calethia.pagerduty` facade, its context values, and the eight PagerDuty default
+  policies.
+- `calethia:evaluate-results` and `calethia:fix-policy` explain how to read a Slack
+  evaluation error that cites a reason code.
+
+## 0.5.0
+
+- `calethia:write-policy` now uses registered provider facades and top-level finding
+  helpers as the default authoring path. The skill labels one-argument context policies
+  as a compatibility path for services without a registered facade.
+- Facade-first policies require `calethia>=0.7.0`.
+
+## 0.4.0
+
+- `calethia:write-framework` scaffolds, imports, and lints a customer-authored
+  compliance framework pack: declare your requirement list and its CCF crosswalk as typed
+  Python, then commit it. Mutation is a commit, not an API call.
+
+## 0.3.0
+
+- `calethia:evaluate-results` no longer treats every uncovered control as a missing
+  policy: narrative controls are closed by a written policy document, not a
+  `calethia new` scaffold, and `calethia coverage` cannot see document coverage because
+  it is static analysis of local `frameworks=[...]` declarations.
+- `calethia:write-policy` documents the `calethia.documents` narrative policy document
+  templates as template-authoring types, distinct from the policy-authoring path.
+
+## 0.2.0
+
+- `calethia:write-policy` now documents the `CCF()` common-control tag: one tag counts
+  toward every framework its crosswalk entry satisfies.
+
+## 0.1.0
+
+Initial release.
+
+- `calethia:write-policy` — scaffold and author compliance policies with `calethia new`
+  and the `@policy` SDK (providers, framework mappings, parameters, testing).
+- `calethia:fix-policy` — resolve `calethia lint` findings (CAL001–CAL011) and
+  `calethia run` FAIL/ERROR results without weakening checks.
+- `calethia:evaluate-results` — interpret `calethia run` and `calethia coverage` output
+  into prioritized, plain-language summaries.

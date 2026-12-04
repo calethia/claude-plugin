@@ -1,0 +1,23 @@
+{
+  "name": "calethia",
+  "displayName": "Calethia",
+  "description": "Official Calethia skills for authoring, fixing, and evaluating compliance policies with the calethia SDK and CLI, and the Calethia MCP server for live findings, controls, and documents.",
+  "version": "0.9.0",
+  "author": {
+    "name": "Calethia",
+    "url": "https://calethia.ai"
+  },
+  "homepage": "https://docs.calethia.ai/sdk/claude-code-plugin",
+  "license": "Proprietary",
+  "keywords": ["compliance", "grc", "policy-as-code", "soc2", "calethia", "mcp"],
+  "mcpServers": {
+    "calethia": {
+      "command": "calethia",
+      "args": ["mcp", "serve"],
+      "env": {
+        "CALETHIA_API_KEY": "${CALETHIA_API_KEY:-}",
+        "CALETHIA_API_URL": "${CALETHIA_API_URL:-}"
+      }
+    }
+  }
+}

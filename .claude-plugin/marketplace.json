@@ -1,0 +1,21 @@
+{
+  "name": "calethia",
+  "owner": {
+    "name": "Calethia"
+  },
+  "description": "Official Calethia plugin marketplace. Install with: /plugin marketplace add calethia/claude-plugin, then /plugin install calethia@calethia",
+  "plugins": [
+    {
+      "name": "calethia",
+      "source": "./",
+      "description": "Skills for authoring, fixing, and evaluating Calethia compliance policies: calethia:write-policy, calethia:fix-policy, calethia:evaluate-results, calethia:write-framework.",
+      "author": {
+        "name": "Calethia"
+      },
+      "homepage": "https://docs.calethia.ai/sdk/claude-code-plugin",
+      "license": "Proprietary",
+      "category": "compliance",
+      "keywords": ["compliance", "grc", "policy-as-code", "calethia"]
+    }
+  ]
+}

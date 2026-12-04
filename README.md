@@ -1,0 +1,74 @@
+# Calethia Claude Code Plugin
+
+Official Claude Code skills for working with [Calethia](https://calethia.ai) compliance
+policies — grounded in the real `calethia` SDK and CLI, not generic guidance.
+
+## Skills
+
+| Skill | Use it to |
+|-------|-----------|
+| `calethia:write-policy` | Scaffold and author a new `@policy` from a compliance requirement, including a policy that asks a model to read a screenshot or document fact with `calethia.ai` |
+| `calethia:fix-policy` | Resolve `calethia lint` errors (CAL001–CAL029), `calethia run` failures, and AI review or error findings |
+| `calethia:evaluate-results` | Interpret `calethia run` / `calethia coverage` output, prioritize fixes, and tell a technical coverage gap apart from a narrative one a written policy document closes |
+| `calethia:write-framework` | Scaffold and lint a customer-authored compliance framework pack |
+
+## Install
+
+Run these two commands in Claude Code:
+
+```
+/plugin marketplace add calethia/claude-plugin
+/plugin install calethia@calethia
+```
+
+Requires the `calethia` CLI (`pip install calethia`) and a Claude Code version with plugin
+support (if `/plugin` is missing, update Claude Code).
+
+## Connect the MCP server
+
+The plugin registers the Calethia MCP server under the name `calethia`. Claude Code starts the
+server with `calethia mcp serve` and passes `CALETHIA_API_KEY` and `CALETHIA_API_URL` from the
+environment that starts Claude Code. With the server connected, the skills read live findings,
+evidence, frameworks, controls, and documents from your organization. Without the server, the
+skills use local `calethia run` and `calethia coverage` output.
+
+1. Install an SDK release that includes the `mcp` extra (a release after 0.7.0) in the Python
+   environment on your `PATH`:
+
+   ```bash
+   pip install 'calethia[mcp]'
+   ```
+
+2. Create an API key on your organization URL under **Settings**, then **API Keys**. Select
+   the read scopes that the skills use: `runs:read`, `evidence:read`, `frameworks:read`, and
+   `documents:read`. Add `documents:write` only if you want Claude to link or generate policy
+   documents. See <https://docs.calethia.ai/sdk/mcp-server#tools-by-scope>.
+
+3. Export the two variables in the shell that starts Claude Code:
+
+   ```bash
+   export CALETHIA_API_URL=https://acme.app.calethia.ai   # your organization URL
+   export CALETHIA_API_KEY=<your-api-key>
+   claude
+   ```
+
+4. Run `/mcp` in Claude Code and confirm that the plugin's `calethia` server is connected.
+
+The plugin configuration holds no key. Keep the key in your shell environment or a secret
+manager, and do not commit it. If you already added a `calethia` server by hand from the MCP
+server page, remove that entry with `claude mcp remove calethia`, so that Claude Code starts one
+server. When the variables are not set, the server stops at startup and `/mcp` shows the server as
+failed. The skills then work from local CLI output.
+
+## Updating
+
+`.claude-plugin/plugin.json` holds the version, and `CHANGELOG.md` records each change. To get
+the latest version, run `/plugin marketplace update calethia` in Claude Code.
+
+## License
+
+Source-available under the [Functional Source License 1.1 with an Apache 2.0 Future
+License](LICENSE.md) (FSL-1.1-ALv2). Copyright 2026 Calethia. You may use, modify, and
+redistribute it for any purpose except a Competing Use, and each version converts to
+Apache-2.0 two years after release. Provided **as is**, without warranties and with
+limited liability — see the Disclaimer section of [LICENSE.md](LICENSE.md).
