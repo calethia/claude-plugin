@@ -3,6 +3,19 @@
 All notable changes to the Calethia Claude Code plugin. Versions follow semver; the
 current version lives in `.claude-plugin/plugin.json`.
 
+## 0.10.0
+
+- The new `calethia:setup` skill installs the CLI and signs the user in (CAL-3074). The skill
+  starts on "Set up Calethia for <organization URL>" or on a request to continue setup. The skill
+  checks `calethia --version` against the minimum 0.9.0 and proposes one install command for
+  `uv tool`, `pipx`, or `pip` with the `mcp` extra. The skill runs `calethia login` and confirms
+  the login with `calethia whoami --api-url <organization URL> --json`. The skill reads the
+  setup status through the MCP server and names the next open item. After a timeout or a
+  `localhost` connection error, the user runs `calethia login` in a terminal and pastes the
+  login code there. The skill never
+  asks for a credential or the login code in the chat. Repository and integration steps are not
+  available in this plugin version.
+
 ## 0.9.0
 
 - The plugin installs from the public marketplace repository `calethia/claude-plugin` (CAL-3072).

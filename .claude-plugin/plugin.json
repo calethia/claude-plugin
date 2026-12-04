@@ -2,7 +2,7 @@
   "name": "calethia",
   "displayName": "Calethia",
   "description": "Official Calethia skills for authoring, fixing, and evaluating compliance policies with the calethia SDK and CLI, and the Calethia MCP server for live findings, controls, and documents.",
-  "version": "0.9.0",
+  "version": "0.10.0",
   "author": {
     "name": "Calethia",
     "url": "https://calethia.ai"

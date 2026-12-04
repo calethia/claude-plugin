@@ -7,6 +7,7 @@ policies — grounded in the real `calethia` SDK and CLI, not generic guidance.
 
 | Skill | Use it to |
 |-------|-----------|
+| `calethia:setup` | Install the `calethia` CLI and sign in to your organization: say "Set up Calethia for <organization URL>" |
 | `calethia:write-policy` | Scaffold and author a new `@policy` from a compliance requirement, including a policy that asks a model to read a screenshot or document fact with `calethia.ai` |
 | `calethia:fix-policy` | Resolve `calethia lint` errors (CAL001–CAL029), `calethia run` failures, and AI review or error findings |
 | `calethia:evaluate-results` | Interpret `calethia run` / `calethia coverage` output, prioritize fixes, and tell a technical coverage gap apart from a narrative one a written policy document closes |
@@ -21,8 +22,11 @@ Run these two commands in Claude Code:
 /plugin install calethia@calethia
 ```
 
-Requires the `calethia` CLI (`pip install calethia`) and a Claude Code version with plugin
-support (if `/plugin` is missing, update Claude Code).
+Requires a Claude Code version with plugin support (if `/plugin` is missing, update Claude
+Code). The skills use the `calethia` CLI. To install the CLI and sign in, ask Claude to
+"Set up Calethia for <organization URL>". The `calethia:setup` skill proposes the install
+command, and you approve the sign-in in the browser. The skill never asks for a key or a
+login code in the chat.
 
 ## Connect the MCP server
 

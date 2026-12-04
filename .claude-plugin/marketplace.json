@@ -8,7 +8,7 @@
     {
       "name": "calethia",
       "source": "./",
-      "description": "Skills for authoring, fixing, and evaluating Calethia compliance policies: calethia:write-policy, calethia:fix-policy, calethia:evaluate-results, calethia:write-framework.",
+      "description": "Skills for setting up Calethia and for authoring, fixing, and evaluating Calethia compliance policies: calethia:setup, calethia:write-policy, calethia:fix-policy, calethia:evaluate-results, calethia:write-framework.",
       "author": {
         "name": "Calethia"
       },
