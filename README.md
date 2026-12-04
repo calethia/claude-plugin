@@ -57,8 +57,10 @@ skills use local `calethia run` and `calethia coverage` output.
 The plugin configuration holds no key. Keep the key in your shell environment or a secret
 manager, and do not commit it. If you already added a `calethia` server by hand from the MCP
 server page, remove that entry with `claude mcp remove calethia`, so that Claude Code starts one
-server. When the variables are not set, the server stops at startup and `/mcp` shows the server as
-failed. The skills then work from local CLI output.
+server. When the variables are not set, the server uses the login that `calethia login` stored.
+Without a login, the server starts with the `whoami` tool only, and that tool returns the sign-in
+instruction. After you sign in, the next tool call connects the server without a restart. Until
+then, the skills work from local CLI output.
 
 ## Updating
 
