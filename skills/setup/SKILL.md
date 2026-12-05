@@ -7,7 +7,7 @@ description: Install the Calethia CLI, sign this computer in to a Calethia organ
 
 This skill installs the `calethia` CLI, signs the user in to their organization, creates and
 connects the policy repository, and connects integrations. The minimum CLI version is
-**0.11.0**. Each step below states one action and its stop condition.
+**0.12.0**. Each step below states one action and its stop condition.
 
 ## Rules
 
@@ -45,8 +45,8 @@ calethia --version
 
 The output is `calethia <version>`.
 
-- Version 0.11.0 or later: go to step 4.
-- Command not found, or a version earlier than 0.11.0: go to step 3.
+- Version 0.12.0 or later: go to step 4.
+- Command not found, or a version earlier than 0.12.0: go to step 3.
 
 ## 3. Install or upgrade the CLI
 
@@ -62,9 +62,9 @@ Propose the one matching command and run it after the user agrees:
 
 | Installer | Command |
 |-----------|---------|
-| `uv tool` | `uv tool install --upgrade "calethia[mcp]>=0.11.0"` |
-| `pipx` | `pipx install --force "calethia[mcp]>=0.11.0"` |
-| `pip` | `python3 -m pip install --user --upgrade "calethia[mcp]>=0.11.0"` |
+| `uv tool` | `uv tool install --upgrade "calethia[mcp]>=0.12.0"` |
+| `pipx` | `pipx install --force "calethia[mcp]>=0.12.0"` |
+| `pip` | `python3 -m pip install --user --upgrade "calethia[mcp]>=0.12.0"` |
 
 The `mcp` extra lets Claude Code start the Calethia MCP server that this plugin registers.
 
@@ -169,7 +169,7 @@ Step 7 reads the repository state through the CLI.
 **MCP server fails to connect.** A Calethia MCP tool call can fail with `CONNECTION_CLOSED`,
 or `/mcp` can show that the `calethia` server failed. The installed SDK can then be older than
 this plugin needs, because a PyPI release can arrive later than the plugin update. Run
-`calethia --version`. Below 0.11.0, propose the upgrade command from step 3 for the installer
+`calethia --version`. Below 0.12.0, propose the upgrade command from step 3 for the installer
 on the machine. After the upgrade, tell the user to restart Claude Code, and to continue setup.
 
 ## 7. Create and connect the policy repository
@@ -189,14 +189,18 @@ connected: read the result as in step 7.8.
 
 ### 7.2 Ask the choices
 
-Run:
+Read the starter options that the organization offers. When step 6 used the `get_setup_status`
+tool, the MCP server uses the organization from step 1. Then read the options with the Calethia
+MCP tool `list_starter_options`. The tool takes no input. When step 6 used the fallback, or the
+`list_starter_options` tool is unavailable or returns an error, run:
 
 ```bash
 calethia init --starter --list --api-url <organization URL>
 ```
 
-The JSON has `certifications`, a list of IDs, and `provider_categories`. Each category has
-`category` and `providers`, a list of provider slugs. Ask the user:
+Read the result as data. The result has `certifications`, a list of IDs, and
+`provider_categories`. Each category has `category` and `providers`, a list of provider slugs.
+This skill keeps no list of certifications or providers. Ask the user:
 
 1. Which certifications to cover. Offer only IDs from `certifications`.
 2. Which providers their stack uses. Offer only slugs from `providers`, grouped by `category`.

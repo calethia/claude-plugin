@@ -3,6 +3,14 @@
 All notable changes to the Calethia Claude Code plugin. Versions follow semver; the
 current version lives in `.claude-plugin/plugin.json`.
 
+## 0.13.0
+
+- `calethia:setup` reads the starter options with the `list_starter_options` MCP tool
+  (CAL-3211). When the MCP server uses the organization from the sign-in step, step 7.2 calls
+  the tool. Otherwise the skill runs `calethia init --starter --list`. The skill offers only
+  the certifications and providers that the install reports, and keeps no list of its own.
+- The minimum CLI version is 0.12.0.
+
 ## 0.12.0
 
 - `calethia:setup` connects integrations and ends with a setup summary (CAL-3091). After the

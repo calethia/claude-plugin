@@ -25,8 +25,9 @@ Run these two commands in Claude Code:
 Requires a Claude Code version with plugin support (if `/plugin` is missing, update Claude
 Code). The skills use the `calethia` CLI. To install the CLI and sign in, ask Claude to
 "Set up Calethia for <organization URL>". The `calethia:setup` skill proposes the install
-command, and you approve the sign-in in the browser. The skill then writes starter policies,
-pushes them to a new private GitHub or GitLab repository, and connects the repository. Last,
+command, and you approve the sign-in in the browser. The skill asks which certifications and
+providers to cover, and offers only the options that your organization reports. The skill then
+writes starter policies, pushes them to a new private GitHub or GitLab repository, and connects the repository. Last,
 the skill connects the integrations that you pick and prints a setup summary. You enter each
 integration secret at a hidden prompt in your own terminal, or name an environment variable
 or a file path. The skill never asks for a key, a Git token, an integration secret, or a login
