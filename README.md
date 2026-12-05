@@ -7,7 +7,7 @@ policies — grounded in the real `calethia` SDK and CLI, not generic guidance.
 
 | Skill | Use it to |
 |-------|-----------|
-| `calethia:setup` | Install the `calethia` CLI, sign in to your organization, and create and connect your policy repository: say "Set up Calethia for <organization URL>" |
+| `calethia:setup` | Install the `calethia` CLI, sign in to your organization, create and connect your policy repository, and connect your integrations: say "Set up Calethia for <organization URL>" |
 | `calethia:write-policy` | Scaffold and author a new `@policy` from a compliance requirement, including a policy that asks a model to read a screenshot or document fact with `calethia.ai` |
 | `calethia:fix-policy` | Resolve `calethia lint` errors (CAL001–CAL029), `calethia run` failures, and AI review or error findings |
 | `calethia:evaluate-results` | Interpret `calethia run` / `calethia coverage` output, prioritize fixes, and tell a technical coverage gap apart from a narrative one a written policy document closes |
@@ -26,8 +26,11 @@ Requires a Claude Code version with plugin support (if `/plugin` is missing, upd
 Code). The skills use the `calethia` CLI. To install the CLI and sign in, ask Claude to
 "Set up Calethia for <organization URL>". The `calethia:setup` skill proposes the install
 command, and you approve the sign-in in the browser. The skill then writes starter policies,
-pushes them to a new private GitHub or GitLab repository, and connects the repository. The
-skill never asks for a key, a Git token, or a login code in the chat.
+pushes them to a new private GitHub or GitLab repository, and connects the repository. Last,
+the skill connects the integrations that you pick and prints a setup summary. You enter each
+integration secret at a hidden prompt in your own terminal, or name an environment variable
+or a file path. The skill never asks for a key, a Git token, an integration secret, or a login
+code in the chat.
 
 ## Connect the MCP server
 

@@ -3,6 +3,24 @@
 All notable changes to the Calethia Claude Code plugin. Versions follow semver; the
 current version lives in `.claude-plugin/plugin.json`.
 
+## 0.12.0
+
+- `calethia:setup` connects integrations and ends with a setup summary (CAL-3091). After the
+  repository step, the skill reads `calethia connections providers --json` and
+  `calethia connections list --json`. The skill proposes the providers of the saved starter
+  profile first, skips each provider that is already connected, and lets the user pick. For
+  the connect kind `fields`, the skill runs the `calethia connections step` commands, shows
+  each `show` output, and gives the `calethia connections create` command. The user enters
+  each secret field at the hidden prompt in their own terminal, or names an environment
+  variable or a file path. For the kinds `authorize_url` and `dashboard`, the skill runs
+  `calethia connections create`, tells the user what to approve in the browser, and waits.
+  The skill reports a refused connect with the CLI text, and offers a retry or the next
+  provider. After each provider the skill reads the setup status. At `complete` the skill
+  prints the repository, the policy count, and the connected providers. The skill suggests a
+  first run with the `start_run` tool or the dashboard, and starts no run. When the user picks
+  no provider, setup stays open at the integration item.
+- The minimum CLI version is 0.11.0.
+
 ## 0.11.0
 
 - `calethia:setup` creates and connects the policy repository (CAL-3081). The skill reads the
