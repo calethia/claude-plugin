@@ -3,6 +3,24 @@
 All notable changes to the Calethia Claude Code plugin. Versions follow semver; the
 current version lives in `.claude-plugin/plugin.json`.
 
+## 0.11.0
+
+- `calethia:setup` creates and connects the policy repository (CAL-3081). The skill reads the
+  setup status and skips the step when a repository is connected. The skill asks the
+  certifications and stack providers from `calethia init --starter --list`, and asks GitHub or
+  GitLab. The skill runs `git init` and `calethia init --starter`, and runs `calethia lint` on
+  the starter policies. With a signed-in `gh` or `glab`, the skill proposes the command that
+  creates a private remote. Otherwise the user creates an empty repository and gives its URL.
+  The skill commits and pushes, reads `calethia repo providers --json`, and offers the managed
+  mode when the install offers one, else the token mode. In the token mode the user types the
+  token at the hidden prompt of `calethia repo connect` in their own terminal. The skill never
+  asks for the token in the chat. The skill waits with `calethia repo status --wait` and routes
+  rejected files to `calethia:fix-policy`. The integration step is not available in this
+  plugin version.
+- The minimum CLI version is 0.10.0. When an MCP tool call fails with `CONNECTION_CLOSED`, the
+  skill checks the CLI version and proposes the upgrade, because a PyPI release can arrive
+  later than the plugin update (CAL-3075).
+
 ## 0.10.0
 
 - The new `calethia:setup` skill installs the CLI and signs the user in (CAL-3074). The skill
