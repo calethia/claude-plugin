@@ -3,6 +3,12 @@
 All notable changes to the Calethia Claude Code plugin. Versions follow semver; the
 current version lives in `.claude-plugin/plugin.json`.
 
+## Unreleased
+
+- `calethia:setup` uses `connections create` for GitHub and GitLab monitoring. The user
+  enters a provider token on the dashboard connect page. The skill uses `repo connect`
+  for policy repositories (CAL-3250).
+
 ## 0.14.0
 
 - `calethia:setup` connects GitHub and GitLab policy repositories with a daily sync schedule

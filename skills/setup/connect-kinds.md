@@ -93,7 +93,9 @@ command with a tool timeout of more than 5 minutes.
 ## Kind dashboard
 
 The provider connects from the Calethia dashboard, at the page that `dashboard_url` names. Tell
-the user that the dashboard page opens, and that they finish the connect on that page. Then run:
+the user that the dashboard page opens, and that they finish the connect on that page.
+For GitHub and GitLab monitoring, tell the user to enter their provider token on that page.
+Use `repo connect` for policy repositories as step 7 states. Then run:
 
 ```bash
 calethia connections create <provider> --api-url <organization URL>

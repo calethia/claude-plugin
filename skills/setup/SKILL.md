@@ -392,6 +392,11 @@ integration", and that they can continue setup later. Stop setup.
 
 ### 8.3 Connect one provider
 
+Use the `connections create` command to connect integrations for compliance monitoring.
+Use the `repo connect` command in step 7 to connect policy repositories.
+For GitHub and GitLab monitoring, run the create command and tell the user to enter
+their provider token on the dashboard connect page.
+
 Read `connect` from the catalog entry of the provider. Follow the matching section of
 [connect-kinds.md](connect-kinds.md):
 
