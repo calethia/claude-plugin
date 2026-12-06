@@ -7,7 +7,7 @@ description: Install the Calethia CLI, sign this computer in to a Calethia organ
 
 This skill installs the `calethia` CLI, signs the user in to their organization, creates and
 connects the policy repository, and connects integrations. The minimum CLI version is
-**0.12.0**. Each step below states one action and its stop condition.
+**0.13.0**. Each step below states one action and its stop condition.
 
 ## Rules
 
@@ -45,8 +45,8 @@ calethia --version
 
 The output is `calethia <version>`.
 
-- Version 0.12.0 or later: go to step 4.
-- Command not found, or a version earlier than 0.12.0: go to step 3.
+- Version 0.13.0 or later: go to step 4.
+- Command not found, or a version earlier than 0.13.0: go to step 3.
 
 ## 3. Install or upgrade the CLI
 
@@ -62,9 +62,9 @@ Propose the one matching command and run it after the user agrees:
 
 | Installer | Command |
 |-----------|---------|
-| `uv tool` | `uv tool install --upgrade "calethia[mcp]>=0.12.0"` |
-| `pipx` | `pipx install --force "calethia[mcp]>=0.12.0"` |
-| `pip` | `python3 -m pip install --user --upgrade "calethia[mcp]>=0.12.0"` |
+| `uv tool` | `uv tool install --upgrade "calethia[mcp]>=0.13.0"` |
+| `pipx` | `pipx install --force "calethia[mcp]>=0.13.0"` |
+| `pip` | `python3 -m pip install --user --upgrade "calethia[mcp]>=0.13.0"` |
 
 The `mcp` extra lets Claude Code start the Calethia MCP server that this plugin registers.
 
@@ -79,6 +79,8 @@ After the install, run `calethia --version` again. If the command is still not f
 the user that the install directory is not on `PATH`. For `uv tool`, the fix is
 `uv tool update-shell`. For `pipx`, the fix is `pipx ensurepath`. The user then opens a new
 terminal and starts Claude Code again. Stop setup until the version check passes.
+If the version is earlier than 0.13.0, stop setup and tell the user that the required CLI
+release is not installed.
 
 ## 4. Sign in
 
@@ -169,7 +171,7 @@ Step 7 reads the repository state through the CLI.
 **MCP server fails to connect.** A Calethia MCP tool call can fail with `CONNECTION_CLOSED`,
 or `/mcp` can show that the `calethia` server failed. The installed SDK can then be older than
 this plugin needs, because a PyPI release can arrive later than the plugin update. Run
-`calethia --version`. Below 0.12.0, propose the upgrade command from step 3 for the installer
+`calethia --version`. Below 0.13.0, propose the upgrade command from step 3 for the installer
 on the machine. After the upgrade, tell the user to restart Claude Code, and to continue setup.
 
 ## 7. Create and connect the policy repository
@@ -277,11 +279,13 @@ The user can also choose the token mode instead of a managed mode.
 
 ### 7.7 Connect the repository
 
+When the connect succeeds, tell the user that Calethia checks the repository once a day.
+
 **Managed mode.** Tell the user that a browser page can open to grant access. Then run, with
 `<mode>` set to `app` or `oauth`:
 
 ```bash
-calethia repo connect --provider <provider> --url <repository URL> --branch main --auth <mode> --api-url <organization URL>
+calethia repo connect --provider <provider> --url <repository URL> --branch main --sync-frequency daily --auth <mode> --api-url <organization URL>
 ```
 
 The command waits up to 5 minutes for a grant. Run the command with a tool timeout of more
@@ -306,7 +310,7 @@ reads the token at a hidden prompt. Tell the user:
 2. Open a terminal on this computer and run:
 
    ```bash
-   calethia repo connect --provider <provider> --url <repository URL> --branch main --auth token --api-url <organization URL>
+   calethia repo connect --provider <provider> --url <repository URL> --branch main --sync-frequency daily --auth token --api-url <organization URL>
    ```
 
 3. Paste the token at the hidden prompt `Git token (input is hidden):`. The terminal does

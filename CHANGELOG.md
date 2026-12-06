@@ -3,6 +3,12 @@
 All notable changes to the Calethia Claude Code plugin. Versions follow semver; the
 current version lives in `.claude-plugin/plugin.json`.
 
+## 0.14.0
+
+- `calethia:setup` connects GitHub and GitLab policy repositories with a daily sync schedule
+  (CAL-3238).
+- The minimum CLI version is 0.13.0.
+
 ## 0.13.0
 
 - `calethia:setup` reads the starter options with the `list_starter_options` MCP tool
