@@ -3,8 +3,16 @@
 All notable changes to the Calethia Claude Code plugin. Versions follow semver; the
 current version lives in `.claude-plugin/plugin.json`.
 
-## Unreleased
+## 0.15.0
 
+- `calethia:setup` has one provider reference for each of AWS, Google Cloud, Azure, Entra ID,
+  Okta, and Google Workspace (CAL-3092). Step 8.3 links each reference. A reference lists the
+  read-only permissions of the connector, the provider-side steps, the `aws`, `gcloud`, or `az`
+  commands, and the `calethia connections step` and `create` commands. Claude proposes each
+  cloud CLI command and runs it only after the user agrees. A key file or a secret file goes to
+  the CLI through `--field-file`. The GCP, Azure, Entra ID, and Google Workspace references ask
+  for a path outside any Git repository and tell the user to delete the file after the connect.
+  The AWS and GCP references check an existing role or service account before reuse.
 - `calethia:setup` uses `connections create` for GitHub and GitLab monitoring. The user
   enters a provider token on the dashboard connect page. The skill uses `repo connect`
   for policy repositories (CAL-3250).

@@ -26,8 +26,11 @@ connects the policy repository, and connects integrations. The minimum CLI versi
   appear in that output.
 - **Run a command only after the user agrees.** Show the exact command first. An install,
   a new repository, and a push change the user's machine or account, so wait for a clear yes.
-- Use only the commands and flags that this skill, [git-paths.md](git-paths.md), and
-  [connect-kinds.md](connect-kinds.md) name.
+- Use only the commands and flags that this skill, [git-paths.md](git-paths.md),
+  [connect-kinds.md](connect-kinds.md), and the provider references of step 8.3 name.
+- **Propose each cloud CLI command first.** A provider reference names `aws`, `gcloud`, `az`,
+  and `openssl` commands that change the user's cloud account. Run each one only after the
+  user agrees.
 
 ## 1. Get the organization URL
 
@@ -397,8 +400,20 @@ Use the `repo connect` command in step 7 to connect policy repositories.
 For GitHub and GitLab monitoring, run the create command and tell the user to enter
 their provider token on the dashboard connect page.
 
-Read `connect` from the catalog entry of the provider. Follow the matching section of
-[connect-kinds.md](connect-kinds.md):
+When the provider has a reference below, follow the reference. The reference gives the
+provider-side steps, the read-only permissions, and the `calethia connections` commands:
+
+| `provider` | Reference |
+|------------|-----------|
+| `aws` | [aws.md](aws.md) |
+| `gcp` | [gcp.md](gcp.md) |
+| `azure` | [azure.md](azure.md) |
+| `entra` | [entra.md](entra.md) |
+| `okta` | [okta.md](okta.md) |
+| `google_workspace` | [google-workspace.md](google-workspace.md) |
+
+For another provider, read `connect` from the catalog entry of the provider. Follow the matching
+section of [connect-kinds.md](connect-kinds.md):
 
 | `connect` | Section |
 |-----------|---------|
