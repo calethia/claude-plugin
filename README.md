@@ -12,6 +12,8 @@ policies — grounded in the real `calethia` SDK and CLI, not generic guidance.
 | `calethia:fix-policy` | Resolve `calethia lint` errors (CAL001–CAL029), `calethia run` failures, and AI review or error findings |
 | `calethia:evaluate-results` | Interpret `calethia run` / `calethia coverage` output, prioritize fixes, and tell a technical coverage gap apart from a narrative one a written policy document closes |
 | `calethia:write-framework` | Scaffold and lint a customer-authored compliance framework pack |
+| `calethia:install-aws-on-prem` | Install Calethia in your own AWS account with the one-click runner stack, and understand each stack parameter, such as the Amazon Bedrock settings |
+| `calethia:uninstall-aws-on-prem` | Uninstall Calethia from your AWS account, delete the runner stack, and find the secrets, keys, buckets, and log groups that the uninstall keeps |
 
 ## Install
 

@@ -3,6 +3,20 @@
 All notable changes to the Calethia Claude Code plugin. Versions follow semver; the
 current version lives in `.claude-plugin/plugin.json`.
 
+## 0.16.0
+
+- New skills `calethia:install-aws-on-prem` and `calethia:uninstall-aws-on-prem` (CAL-3369)
+  guide the one-click AWS install and uninstall of the Calethia runner stack. The install skill
+  walks the Launch Stack link, the stack parameters, the setup task result, and the first
+  administrator sign-in. The uninstall skill walks the evidence export, the signed uninstall
+  from the Calethia operator, the stack update with `SetupAction=uninstall`, the offboarding
+  wait, the stack delete, and a read-only sweep for kept resources. The uninstall skill also
+  recovers a stack in `DELETE_FAILED` through the ECS console.
+- The shared file `skills/aws-on-prem-reference.md` holds the stack parameters, Amazon Bedrock,
+  the Bedrock and setup failure codes, the resources that an uninstall keeps, the sweep
+  commands, and the known issues. Claude shows each deletion first, names the resource, states
+  that the deletion is permanent, and runs it only after the user agrees.
+
 ## 0.15.0
 
 - `calethia:setup` has one provider reference for each of AWS, Google Cloud, Azure, Entra ID,
