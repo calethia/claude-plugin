@@ -297,6 +297,10 @@ than 5 minutes.
 - Exit 0: the CLI prints `Connected <repository URL> (branch main).` Go to step 7.8.
 - Exit 1 and the stderr line says that the access was not granted before the timeout: offer
   the token mode.
+- Exit 1 with `app` and the stderr line says that no GitHub App installation is recorded:
+  tell the user to install the GitHub App from their organization repository connect page
+  (`/repos/connect`). Repeat the same App connect command. The command opens the grant page
+  if the installation is still missing.
 - Exit 1 with `app` and the stderr line says that the credential cannot read the repository:
   the GitHub App cannot see the new repository. Follow "Grant the repository to the GitHub
   App" in [git-paths.md](git-paths.md), then repeat the same connect command.
