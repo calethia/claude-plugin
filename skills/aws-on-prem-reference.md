@@ -229,6 +229,7 @@ A completed uninstall and stack delete keep these resources on purpose:
 | CloudWatch log group | `<STACK_NAME>-RunnerLogGroup-<SUFFIX>` | Runner task logs for troubleshooting. |
 | CloudWatch log group | `<STACK_NAME>-SetupLogGroup-<SUFFIX>` | Setup task logs for troubleshooting. |
 | CloudWatch log group | `<STACK_NAME>-SetupFunctionLogGroup-<SUFFIX>` | Setup function logs for troubleshooting. |
+| CloudWatch log group | `<STACK_NAME>-ApplicationLogGroup-<SUFFIX>` | Pod stdout and stderr of the EKS data plane. Retention follows `LogRetentionDays`. |
 | CloudWatch log group | `/aws/eks/calethia/cluster` | EKS control-plane logs. A new install reuses the group. |
 | RDS snapshot | `calethia-final-` and the install ID in lowercase, with each `_` replaced by `-` | The final copy of the database. Sweep step 8 lists the name. |
 | SSM parameter | `/calethia/install/state` | The install marker. The value reads `uninstalled`. Keep the parameter. |
