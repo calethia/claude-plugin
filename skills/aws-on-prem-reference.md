@@ -165,6 +165,9 @@ in the account.
 
 Setup task codes:
 
+The install marker uses `/calethia/install/state` for an empty suffix. An install with a
+non-empty `ResourceSuffix` uses `/calethia/install/state-<ResourceSuffix>`.
+
 | Code | Meaning | Recovery |
 |------|---------|----------|
 | `setup_config_invalid` | A stack value failed validation. Setup changed nothing. | Launch from a new Settings link and keep the prefilled values. |
@@ -314,7 +317,8 @@ profile.
    aws rds describe-db-snapshots --region <REGION> --snapshot-type manual --query "DBSnapshots[?starts_with(DBSnapshotIdentifier, 'calethia-final-')].DBSnapshotIdentifier" --output text
    ```
 
-9. The install marker. The value must contain `"state":"uninstalled"`:
+9. The install marker. The value must contain `"state":"uninstalled"`. For an install with a
+   `ResourceSuffix`, add `-<ResourceSuffix>` to the name:
 
    ```bash
    aws ssm get-parameter --name /calethia/install/state --region <REGION> --query Parameter.Value --output text
