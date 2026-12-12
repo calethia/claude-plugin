@@ -11,6 +11,7 @@ policies — grounded in the real `calethia` SDK and CLI, not generic guidance.
 | `calethia:write-policy` | Scaffold and author a new `@policy` from a compliance requirement, including a policy that asks a model to read a screenshot or document fact with `calethia.ai` |
 | `calethia:fix-policy` | Resolve `calethia lint` errors (CAL001–CAL029), `calethia run` failures, and AI review or error findings |
 | `calethia:evaluate-results` | Interpret `calethia run` / `calethia coverage` output, prioritize fixes, and tell a technical coverage gap apart from a narrative one a written policy document closes |
+| `calethia:export-controls` | Export every control and its Calethia status for a framework to a local CSV |
 | `calethia:write-framework` | Scaffold and lint a customer-authored compliance framework pack |
 | `calethia:install-aws-on-prem` | Install Calethia in your own AWS account with the one-click runner stack, and understand each stack parameter, such as the Amazon Bedrock settings |
 | `calethia:uninstall-aws-on-prem` | Uninstall Calethia from your AWS account, delete the runner stack, and find the secrets, keys, buckets, and log groups that the uninstall keeps |
@@ -41,7 +42,8 @@ The plugin registers the Calethia MCP server under the name `calethia`. Claude C
 server with `calethia mcp serve` and passes `CALETHIA_API_KEY` and `CALETHIA_API_URL` from the
 environment that starts Claude Code. With the server connected, the skills read live findings,
 evidence, frameworks, controls, and documents from your organization. Without the server, the
-skills use local `calethia run` and `calethia coverage` output.
+results skill uses local `calethia run` and `calethia coverage` output.
+With a CLI credential, the export skill can find framework IDs and write the CSV without the server.
 
 1. Install an SDK release that includes the `mcp` extra (a release after 0.7.0) in the Python
    environment on your `PATH`:
@@ -70,8 +72,7 @@ manager, and do not commit it. If you already added a `calethia` server by hand 
 server page, remove that entry with `claude mcp remove calethia`, so that Claude Code starts one
 server. When the variables are not set, the server uses the login that `calethia login` stored.
 Without a login, the server starts with the `whoami` tool only, and that tool returns the sign-in
-instruction. After you sign in, the next tool call connects the server without a restart. Until
-then, the skills work from local CLI output.
+instruction. After you sign in, the next tool call connects the server without a restart.
 
 ## Updating
 

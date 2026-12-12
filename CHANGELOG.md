@@ -3,6 +3,11 @@
 All notable changes to the Calethia Claude Code plugin. Versions follow semver; the
 current version lives in `.claude-plugin/plugin.json`.
 
+## 0.17.0
+
+- `calethia:export-controls` exports a framework's controls and their Calethia status to a local
+  CSV. Claude reports the file path and data row count. Claude asks before replacing a file.
+
 ## 0.16.0
 
 - New skills `calethia:install-aws-on-prem` and `calethia:uninstall-aws-on-prem` (CAL-3369)

@@ -8,7 +8,7 @@
     {
       "name": "calethia",
       "source": "./",
-      "description": "Skills for setting up Calethia and for authoring, fixing, and evaluating Calethia compliance policies: calethia:setup, calethia:write-policy, calethia:fix-policy, calethia:evaluate-results, calethia:write-framework.",
+      "description": "Skills for setup, compliance policies, control exports, custom frameworks, and AWS installs: calethia:setup, calethia:write-policy, calethia:fix-policy, calethia:evaluate-results, calethia:export-controls, calethia:write-framework, calethia:install-aws-on-prem, calethia:uninstall-aws-on-prem.",
       "author": {
         "name": "Calethia"
       },
