@@ -20,8 +20,9 @@ still decide what is valid.
 2. Call the `list_controls` tool, and follow `next_cursor` until it is null. Each item is a
    Common Controls Framework (CCF) control with its `coverage`. A control with null `coverage`
    is a gap that a new policy can close. So is a control whose `coverage.status` is
-   `uncovered`, `failing`, `partial`, or `no_data`. A `covered` control needs no new mapping,
-   and a `manual_only` control is covered by a document.
+   `uncovered`, `failing`, `partial`, or `no_data`. A `covered` control needs no new mapping.
+   A `coverage.coverage_basis` of `attested` means that approved documents cover the manual
+   aspects, and no policy maps to the control.
 3. Call the `get_control` tool for a candidate CCF control. Its `requirements` list the
    framework requirements that the control satisfies, for example SOC 2 `CC6.1`, with the
    crosswalk `strength`.
