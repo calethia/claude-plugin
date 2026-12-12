@@ -19,6 +19,20 @@ Repository sync rejects such a file. Its policies do not sync, and the repositor
 names the file and the rule. To fix the error, create one file for each policy, for example
 `policies/aws/sns_topic_encryption.py` and `policies/aws/sns_subscription_confirmed.py`.
 
+## A verdict path in every policy
+
+A policy must reach `fail()` or `needs_review()` on some path, directly or through a helper.
+A policy that can reach neither call cannot report a violation. Lint rule CAL029 reports this
+error:
+
+```text
+Policy 'aws.sns.topic_encryption' has no fail() or needs_review() path, so it cannot report a violation
+```
+
+Repository sync runs the same check and does not sync such a file. Sync follows helpers only
+inside the synced `policies/` directory, and a helper that sync cannot find gives no rejection.
+The repository's sync status names the file and the reason. Census policies are exempt.
+
 ## The CCF tag
 
 The optional `CCF()` helper tags a policy with a Common Control Framework control
