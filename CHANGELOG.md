@@ -3,6 +3,14 @@
 All notable changes to the Calethia Claude Code plugin. Versions follow semver; the
 current version lives in `.claude-plugin/plugin.json`.
 
+## 0.18.1
+
+- `calethia:export-controls` runs each `calethia` command as its own Bash call, so a
+  `Bash(calethia:*)` permission rule covers every command. Without an organization URL from the
+  user or the stored login, the export omits `--api-url`, and the CLI resolves the target from
+  `CALETHIA_API_URL`. The skill never writes the CSV from MCP data. When the CLI cannot run,
+  Claude gives the user the command.
+
 ## 0.18.0
 
 - `calethia:checklist` walks a framework checklist with the user. Claude reads the checklist
