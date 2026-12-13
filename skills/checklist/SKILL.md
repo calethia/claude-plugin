@@ -74,8 +74,8 @@ ID, title, and guidance, and say why it is open:
 | `open` | No rule completed the item, and no merged state file completed it. |
 | `expired` | The attestation is past its `valid_until` date. Attest again. |
 | reason `no_pull_request` | A commit changed the state file without a merged pull request. Change the file, such as its note, and merge through a pull request. |
-| reason `attribution_unavailable` | Calethia could not yet find the pull request that merged the file. The next sync tries again. |
-| reason `evidence_unresolved` | Calethia could not resolve the evidence of the attestation. Calethia does not report this reason yet. |
+| reason `attribution_unavailable` | Calethia could not find the pull request that merged the file, or its merger. The next sync tries again. If the reason stays, change the file, such as its note, and merge through a pull request. |
+| reason `evidence_unresolved` | No `DocumentRef` of the attestation names an active document of the organization. Add the document to Calethia, or restore an archived document. |
 | `done` | Complete. `basis` is `derived` (a rule) or `attested` (a merged attestation). |
 | `not_applicable` | A merged state file declares that the item does not apply. |
 
@@ -123,7 +123,7 @@ calethia checklist attest <framework> <item ID> --by <email> --note "<note>" --e
   not refuse a self-merge. The review rules of the repository control who merges, so tell the
   user to require an approving review from a person other than the author.
 - The CLI refuses an unknown item and an item that is not attestable.
-- The attestation completes the checklist item only. It does not change control coverage.
+- With the `framework_checklists` flag on, an attestation of an item with aspects also counts toward control coverage. It needs a signed evidence event, a date not past `valid_until`, a `DocumentRef` to an active document, and a merged pull request with its merger. A control counts an aspect only when every mapped CCF control that carries the aspect is attested.
 
 ## 6. Lint the checklist files
 
