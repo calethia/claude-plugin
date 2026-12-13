@@ -3,6 +3,13 @@
 All notable changes to the Calethia Claude Code plugin. Versions follow semver; the
 current version lives in `.claude-plugin/plugin.json`.
 
+## 0.18.2
+
+- `calethia:write-policy` lists the `vertex` AI provider. The provider reads no key. Google
+  Application Default Credentials sign each call, `GOOGLE_CLOUD_PROJECT` names the project, and
+  `GOOGLE_CLOUD_LOCATION` names the location (default `global`). The extra is
+  `calethia[ai-vertex]`.
+
 ## 0.18.1
 
 - `calethia:export-controls` runs each `calethia` command as its own Bash call, so a

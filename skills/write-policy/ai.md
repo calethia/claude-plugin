@@ -184,7 +184,7 @@ holds a key:
 ```yaml
 schema_version: 1
 ai:
-  provider: anthropic        # anthropic, openai, gemini, or bedrock
+  provider: anthropic        # anthropic, openai, gemini, bedrock, or vertex
   model: claude-sonnet-5-5   # optional
   max_tokens: 4096           # optional
 ```
@@ -194,7 +194,10 @@ configured provider only. Without an `ai:` section the provider is `anthropic`. 
 key or extra stops the run with exit code `2` before any policy executes. `bedrock` reads
 no key: the AWS credential chain signs each call, and the region comes from `AWS_REGION`,
 `AWS_DEFAULT_REGION`, or the `AWS_PROFILE` profile. Outside the US commercial regions,
-set `model` to an inference profile id for the region. The hosted runtime sends each AI call
+set `model` to an inference profile id for the region. `vertex` reads no key: Google
+Application Default Credentials sign each call, `GOOGLE_CLOUD_PROJECT` names the project, and
+`GOOGLE_CLOUD_LOCATION` names the location (default `global`). Install
+`calethia[ai-vertex]`. A missing project stops the run with exit code `2`. The hosted runtime sends each AI call
 through the Calethia LLM gateway with a per-run token, and the evaluator holds no provider
 key. The gateway charges each call to the run's token budget. An install without the gateway
 binds no client, so a hosted run of an AI policy is ERROR with `AiNotConfiguredError`.

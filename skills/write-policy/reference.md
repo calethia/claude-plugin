@@ -3066,13 +3066,15 @@ the message `confidence below threshold` and the details `confidence` and
 A call from a policy without `ai=` raises `AiNotConfiguredError`, and lint reports CAL028.
 
 **Configuration.** The optional `ai:` section of `config/calethia.yaml` holds `provider`
-(`anthropic`, `openai`, `gemini`, or `bedrock`), `model`, and `max_tokens`, and never a key.
-`calethia run` reads `ANTHROPIC_API_KEY`, `OPENAI_API_KEY`, or `GEMINI_API_KEY` for the
-configured provider only. `bedrock` reads no key: the AWS credential chain signs each call,
-and `AWS_REGION`, `AWS_DEFAULT_REGION`, or the `AWS_PROFILE` profile names the region. A
-missing key, region, or extra exits with code `2` before any policy runs. The extras are
-`calethia[ai-anthropic]`, `calethia[ai-openai]`, `calethia[ai-gemini]`,
-`calethia[ai-bedrock]`, and `calethia[ai]`. `--preflight` prints the provider, model, and token limit of each AI
+(`anthropic`, `openai`, `gemini`, `bedrock`, or `vertex`), `model`, and `max_tokens`, and
+never a key. `calethia run` reads `ANTHROPIC_API_KEY`, `OPENAI_API_KEY`, or `GEMINI_API_KEY`
+for the configured provider only. `bedrock` reads no key: the AWS credential chain signs each
+call, and `AWS_REGION`, `AWS_DEFAULT_REGION`, or the `AWS_PROFILE` profile names the region.
+`vertex` reads no key: Google Application Default Credentials sign each call,
+`GOOGLE_CLOUD_PROJECT` names the project, and `GOOGLE_CLOUD_LOCATION` names the location
+(default `global`). A missing key, region, project, or extra exits with code `2` before any
+policy runs. The extras are `calethia[ai-anthropic]`, `calethia[ai-openai]`,
+`calethia[ai-gemini]`, `calethia[ai-bedrock]`, `calethia[ai-vertex]`, and `calethia[ai]`. `--preflight` prints the provider, model, and token limit of each AI
 policy without a model call. The hosted runtime sends each AI call through the Calethia
 LLM gateway with a per-run token, and the evaluator holds no provider key. An install
 without the gateway binds no client, and a hosted AI call raises `AiNotConfiguredError`.
