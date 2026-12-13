@@ -32,20 +32,19 @@ upgrade command for the user's installer, such as `uv tool install --upgrade "ca
 
 ## 2. Read the checklist through the MCP server
 
-The server publishes the checklist reads under their API operation names. The tools need a key
-with the `checklists:read` scope. A tool with arguments takes them in a `path` object and a
-`query` object.
+The tools need a key with the `checklists:read` scope. A tool with arguments takes them in a
+`path` object and a `query` object.
 
-1. Call the `list_checklists_external_v2_checklists_get` tool. Each entry gives the
+1. Call the `list_checklists` tool. Each entry gives the
    `framework_id`, the `title`, the status `counts`, and the `sync` state. The list holds the
    frameworks that the organization selected.
-2. Call the `list_checklist_items_external_v2_checklists__framework_id__items_get` tool with
+2. Call the `list_checklist_items` tool with
    `path` `{"framework_id": "SOC2"}`. Set no `status` filter, because `open` hides expired items.
    Pass `next_cursor` as `query.cursor` until `has_more` is false.
-3. Call the `get_checklist_item_external_v2_checklists__framework_id__items__item_id__get` tool
+3. Call the `get_checklist_item` tool
    for one item. It returns the `guidance`, the completion `rule`, `attestable`, the manual
    `aspects`, the `requirements`, and the merged `attestation`.
-4. The `get_checklist_external_v2_checklists__framework_id__get` tool gives the counts of each
+4. The `get_checklist` tool gives the counts of each
    section.
 
 When the tools are absent, the server is not configured or the key lacks `checklists:read`.
