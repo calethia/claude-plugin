@@ -48,16 +48,17 @@ for it. Close it with a document:
 1. Call the `list_documents` tool to see the documents that the organization already has.
    The `get_document` tool returns one document by its `document_key`.
 2. If the customer keeps the policy in Google Drive or Confluence, call the `link_document`
-   tool with `url`, `source_kind` (`google_drive` or `confluence`), `title`, a new
-   `document_key`, and the `frameworks` ids that the document covers. The organization needs
-   a connection for that source that can read the URL.
+   tool with `url`, `source_kind` (`google_drive` or `confluence`), `title`, and the
+   `frameworks` IDs that the document covers. If the user supplies a `document_key`, include it.
+   Otherwise, Calethia derives the key from the title. The returned `id` is the stored key.
+   The organization needs a connection for that source that can read the URL.
 3. If the customer has no such document, call the `generate_document` tool. The tool takes no
    arguments, generates the Calethia-authored SOC 2 document set, and can take a minute. The
    organization must have selected SOC 2.
 
 Both tools change the organization. Ask the user before each call, and name the document or
 the document set. Report the `audit_action` field of the result, which names the audit log
-entry that the API recorded. A `conflict` error means that the `document_key` is in use, that
+entry that the API recorded. A `conflict` error means that the link key is in use, that
 the organization has not selected SOC 2, or that a document is no longer Calethia's to author. An `unprocessable` error means that the
 connection cannot read the URL. Report the API's message, and do not retry with changed
 values that the user did not give.
