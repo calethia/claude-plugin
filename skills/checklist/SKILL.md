@@ -56,8 +56,9 @@ calethia checklist show <framework ID>
 calethia checklist show <framework ID> --json
 ```
 
-The CLI gives no `guidance`, `rule`, or `sync` state. Choose the work from the item ID and
-section, and ask the user when the choice is not clear.
+`calethia checklist list` prints failed syncs, ignored state file paths, and rejected paths
+with reason codes. Choose the work from the item ID and section, and ask the user when the
+choice is unclear.
 
 The CLI uses the stored login or `CALETHIA_API_KEY`, and the credential needs
 `checklists:read`. A message that checklists are not enabled means that the organization does
