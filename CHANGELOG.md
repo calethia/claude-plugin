@@ -3,6 +3,15 @@
 All notable changes to the Calethia Claude Code plugin. Versions follow semver; the
 current version lives in `.claude-plugin/plugin.json`.
 
+## 0.18.0
+
+- `calethia:checklist` walks a framework checklist with the user. Claude reads the checklist
+  through the MCP server or `calethia checklist show`, names the next open item, and routes a
+  requirement item to `calethia:write-policy`. Claude attests an attestable item with
+  `calethia checklist attest` only when the user asks, runs `calethia checklist lint`, and asks
+  before the commit. An item that declares aspects needs an approved document as evidence and a
+  pull request that a second person merges.
+
 ## 0.17.0
 
 - `calethia:export-controls` exports a framework's controls and their Calethia status to a local

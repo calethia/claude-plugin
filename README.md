@@ -13,6 +13,7 @@ policies — grounded in the real `calethia` SDK and CLI, not generic guidance.
 | `calethia:evaluate-results` | Interpret `calethia run` / `calethia coverage` output, prioritize fixes, and tell a technical coverage gap apart from a narrative one a written policy document closes |
 | `calethia:export-controls` | Export every control and its Calethia status for a framework to a local CSV |
 | `calethia:write-framework` | Scaffold and lint a customer-authored compliance framework pack |
+| `calethia:checklist` | Ask what is next on a framework checklist, attest an item with `calethia checklist attest`, and lint the checklist files |
 | `calethia:install-aws-on-prem` | Install Calethia in your own AWS account with the one-click runner stack, and understand each stack parameter, such as the Amazon Bedrock settings |
 | `calethia:uninstall-aws-on-prem` | Uninstall Calethia from your AWS account, delete the runner stack, and find the secrets, keys, buckets, and log groups that the uninstall keeps |
 
@@ -53,8 +54,8 @@ With a CLI credential, the export skill can find framework IDs and write the CSV
    ```
 
 2. Create an API key on your organization URL under **Settings**, then **API Keys**. Select
-   the read scopes that the skills use: `runs:read`, `evidence:read`, `frameworks:read`, and
-   `documents:read`. Add `documents:write` only if you want Claude to link or generate policy
+   the read scopes that the skills use: `runs:read`, `evidence:read`, `frameworks:read`,
+   `documents:read`, and `checklists:read`. Add `documents:write` only if you want Claude to link or generate policy
    documents. See <https://docs.calethia.ai/sdk/mcp-server#tools-by-scope>.
 
 3. Export the two variables in the shell that starts Claude Code:
