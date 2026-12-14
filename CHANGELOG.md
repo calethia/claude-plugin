@@ -3,6 +3,16 @@
 All notable changes to the Calethia Claude Code plugin. Versions follow semver; the
 current version lives in `.claude-plugin/plugin.json`.
 
+## 0.18.3
+
+- `calethia:write-policy` explains how to justify a framework tag. The reference shows a
+  versioned source, an evidence scope, an `equivalent` example, a `partial` example, and an
+  unsupported example. The platform counts a tag without a declared strength as `equivalent`, so
+  the `partial` example carries no tag. The reference also checks the sample tags in the skill
+  against what each run observes. The published-post example no longer carries a framework tag.
+- `calethia:write-framework` adds `partial` and unmapped requirements to the example pack. A
+  new subsection explains why a mapping row alone grants no coverage.
+
 ## 0.18.2
 
 - `calethia:write-policy` lists the `vertex` AI provider. The provider reads no key. Google

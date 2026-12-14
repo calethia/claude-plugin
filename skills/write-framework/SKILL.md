@@ -66,6 +66,16 @@ FRAMEWORK = CustomFramework(
             title="Encryption at rest",
             description="All data stores must encrypt data at rest.",
         ),
+        Control(
+            id="REQ-15",
+            title="Backup protection",
+            description="Backups must be encrypted at rest and restore-tested each quarter.",
+        ),
+        Control(
+            id="REQ-16",
+            title="Media disposal",
+            description="Destroy data on storage media before disposal.",
+        ),
     ],
 )
 ```
@@ -82,6 +92,13 @@ MAPPING = [
         ccf=CCF("crypto-at-rest"),
         strength="equivalent",
     ),
+    CcfMapping(
+        control_id="REQ-15",
+        ccf=CCF("crypto-at-rest"),
+        strength="partial",
+        rationale="Encryption at rest covers the backup encryption part only. "
+        + "The quarterly restore test needs separate evidence.",
+    ),
 ]
 ```
 
@@ -95,9 +112,34 @@ Fields:
   `control_id` names a `Control.id` in the same framework. `strength` is `"equivalent"`
   or `"partial"`. `provenance` defaults to `"authored"`.
 
-Mapping onto the CCF is what produces coverage. A control you never map stays honestly
-**uncovered**, not a defect. A mapping marked `provenance="suggested"` does **not** count
-toward coverage; only `authored` mappings do. Calethia does not generate mappings for you.
+A mapping row states a relationship between your requirement and a CCF control. Coverage
+needs more than the row: a policy behind the CCF control must run and observe the requirement.
+The platform takes the weaker of the row strength and the strength of the policy tag. A control
+you never map stays **uncovered**, and that state is correct when no evidence supports a row. A
+mapping marked `provenance="suggested"` does **not** count toward coverage; only `authored`
+mappings do. Calethia does not generate mappings for you.
+
+### Justify each mapping row
+
+Write the justification before you add a row, and keep it in the `rationale` or the pull
+request. Record the versioned source: your framework `version` and the exact requirement ID and
+text. Record the evidence scope of the policies behind the CCF control: the provider, the
+resource type, the population, the operation, and the threshold.
+
+The example pack shows the three cases:
+
+- REQ-14 maps to `crypto-at-rest` as `equivalent`. The requirement and the CCF control both ask
+  for encryption of stored data. The row is correct only while the policies behind the control
+  observe every data store in scope.
+- REQ-15 maps as `partial`, with a `rationale`. Encryption proves the backup encryption part.
+  No encryption check proves a restore test.
+- REQ-16 has no row. Encrypted media that is still readable passes an encryption check, so the
+  check proves nothing about data destruction. Leave the requirement unmapped.
+
+A row alone grants no coverage. A shared topic or a similar name is not evidence. An
+`equivalent` row also does not widen a policy. If the policies behind `crypto-at-rest` observe
+only one resource type, such as EBS volumes, write `partial` until policies observe the other
+data stores.
 
 ## 3. The static-only dialect
 

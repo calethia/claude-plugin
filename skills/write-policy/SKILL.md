@@ -37,13 +37,12 @@ a framework placeholder, and a fail-closed path.
 # policies/posts_published.py
 from calethia import Result, Severity, fail, pass_, policy, result
 from calethia.bloomfire import list_posts
-from calethia.frameworks import SOC2
 
 @policy(
     id="bloomfire.knowledge_base.posts_published",  # unique: <provider>.<service>.<name>
     name="Bloomfire Posts Are Published",
     severity=Severity.HIGH,                 # CRITICAL, HIGH, MEDIUM, LOW, INFO
-    frameworks=[SOC2("CC1.4")],
+    # No frameworks tag: a published post proves no required part of a known criterion.
 )
 def check_posts_published() -> Result:
     """Ensure every Bloomfire post is published."""
@@ -362,13 +361,13 @@ an MFA check maps to access-control/authentication controls, not to change manag
 When unsure which control ID is right, list candidates and ask the user rather than guessing.
 With the MCP server, the `list_frameworks` and `list_controls` tools show live coverage
 gaps. Read [mcp.md](mcp.md). Otherwise use `calethia.frameworks.get_framework_controls("SOC2")`.
+A tag is a claim, and the run must prove it. The platform counts each tag as an `equivalent`
+claim. Tag a control only when no passing run leaves its criterion unmet. If the evidence proves
+only part of the criterion or no part, leave the policy unmapped. Read [Justify a framework mapping](reference.md#justify-a-framework-mapping).
+The sample tags above prove only part of their criteria. Read that section before you copy one.
 ### The CCF tag
 The optional `CCF("access-mfa")` helper tags a policy with a Common Control Framework control.
 See [reference.md](reference.md#the-ccf-tag) for when to use it.
-
-This plugin skill is deliberately distinct from the Calethia-internal `calethia-sdk`
-skill: different audiences, and neither one covers the other, so both are updated when
-the SDK's authoring surface changes.
 ## 5. Parameters
 Declare tunables once on the decorator. Context compatibility policies read them with
 `ctx.get_param()` (which returns the declared default unless the customer overrides it —

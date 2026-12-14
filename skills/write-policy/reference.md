@@ -55,6 +55,147 @@ like the nine helpers, and `calethia lint` rule CAL005 validates CCF control ids
 that `calethia coverage` counts only directly tagged framework controls, so a CCF-only
 policy reports zero there while the platform still derives its coverage.
 
+## Justify a framework mapping
+
+A framework tag is a claim that the policy run proves a criterion. The helper validates only
+the control ID. It cannot check that the run observes the criterion. The released SDK tag
+declares no strength, and the platform counts each tag as an `equivalent` claim. Write a short
+justification for each tag before you add it. Keep it in the policy docstring or the pull
+request for your reviewers. The platform does not read the docstring or the pull request.
+
+### What to record
+
+Record the versioned source and the evidence scope for each tag:
+
+| Field | Content |
+| --- | --- |
+| Source | The framework edition or custom framework revision, such as SOC 2 (2017) or NIST CSF v1.1. |
+| Criterion | The exact criterion ID and its text from that edition. |
+| Provider | The provider that the run reads, such as AWS or Okta. |
+| Resource | The resource type that the run evaluates, such as an EBS volume. |
+| Population | The resources in scope, and how the run lists all of them. |
+| Operation | The read and the condition that the policy evaluates. |
+| Threshold | The value that passes, and the requirement that sets it. |
+| Strength | `equivalent` or `partial`. For `partial`, name the part that the run proves. |
+
+Then write a counterexample: a state where the policy passes and the criterion stays unmet.
+If such a state exists, the run proves `partial` at most. A tag would record an `equivalent`
+claim, so remove the tag. The NIST CSF PR.DS-1 example below shows the partial case.
+
+### Equivalent: CIS AWS Foundations v2.0.0 1.4
+
+Criterion 1.4 reads "Ensure no 'root' user account access key exists". The run reads the IAM
+account summary of the AWS account. The population is the one root user of the account. The
+threshold is `AccountAccessKeysPresent == 0`. A passing account has no root access key, so no
+passing state leaves the criterion unmet. The tag is `equivalent`.
+
+A missing value is unknown. The policy records ERROR for it and never reads it as zero.
+
+```python
+# policies/root_user_no_access_key.py
+from calethia import Result, Severity, error, fail, pass_, policy, result
+from calethia.aws import iam
+from calethia.frameworks import CIS_AWS
+
+
+@policy(
+    id="aws.iam.root_user_no_access_key",
+    name="Root User Has No Access Key",
+    severity=Severity.CRITICAL,
+    frameworks=[CIS_AWS("1.4")],
+)
+def check_root_user_no_access_key() -> Result:
+    """Ensure the AWS root user has no access key.
+
+    Mapping: CIS AWS Foundations v2.0.0 1.4, equivalent. The IAM account summary
+    reports the root access key count for the whole account.
+    """
+    summary = iam.get_account_summary()
+    if "AccountAccessKeysPresent" not in summary:
+        error("The IAM account summary has no AccountAccessKeysPresent value")
+        return result()
+    resource = iam.account_resource()
+    if summary["AccountAccessKeysPresent"] == 0:
+        pass_(resource, "The root user has no access key")
+    else:
+        fail(resource, "The root user has an access key")
+    return result()
+```
+
+### Partial: NIST CSF v1.1 PR.DS-1
+
+Criterion PR.DS-1 reads "Data-at-rest is protected." The run lists every region of the AWS
+account and every EBS volume in each region. A volume passes when it is encrypted. An
+unencrypted RDS instance or S3 object also holds data at rest, and the policy still passes.
+The run proves only the EBS volume part of the criterion, so the evidence is `partial`.
+
+The policy carries no framework tag. A `NIST_CSF("PR.DS-1")` tag declares no strength, and the
+platform would record an `equivalent` PR.DS-1 claim from a check of EBS volumes. Without the
+tag, this run records no framework claim and no custom framework claim. Its findings remain in
+the run results.
+
+```python
+# policies/ebs_volumes_encrypted.py
+from calethia import Result, Severity, fail, pass_, policy, result
+from calethia.aws import ec2
+
+
+@policy(
+    id="aws.ec2.ebs_volumes_encrypted",
+    name="EBS Volumes Are Encrypted",
+    severity=Severity.HIGH,
+    # No frameworks tag: a NIST_CSF("PR.DS-1") tag would record an equivalent claim.
+)
+def check_ebs_volumes_encrypted() -> Result:
+    """Ensure every EBS volume in every region is encrypted.
+
+    Mapping: NIST CSF v1.1 PR.DS-1, partial, so no tag. The run proves encryption at
+    rest for EBS volumes only. It does not observe other data stores.
+    """
+    for region in ec2.get_regions():
+        for volume in ec2.describe_volumes(region=region):
+            if volume.encrypted:
+                pass_(volume.to_resource(), f"Volume {volume.volume_id} is encrypted")
+            else:
+                fail(volume.to_resource(), f"Volume {volume.volume_id} is not encrypted")
+    return result()
+```
+
+### Unsupported: published posts and SOC 2 (2017) CC1.4
+
+Criterion CC1.4 reads "The entity demonstrates a commitment to attract, develop, and retain
+competent individuals in alignment with objectives." A policy that checks that every Bloomfire
+post is published observes the status of knowledge base posts. A company can publish every post
+and still hire, train, and retain no competent staff. The run proves no required part of CC1.4,
+so the policy carries no tag. A policy without a tag is correct. It adds no coverage and makes
+no false claim.
+
+### A relationship alone grants no coverage
+
+A shared topic, a `CCF("...")` tag, or a crosswalk row states that two controls are related. It
+does not show that a run observed anything. Coverage needs a policy whose run observes a required
+part of the criterion. A CCF tag counts toward each framework that its crosswalk entry
+satisfies. Check each of those criteria against the run before you add the CCF tag. If the run
+proves only part of a criterion, leave the CCF tag off.
+
+### Sample tags in the write-policy skill
+
+The examples in the skill carry tags. No sample tag declares a strength, so the platform counts
+each tag as an `equivalent` claim. Each run observes one provider and one condition, and leaves
+the rest of the criterion unproven:
+
+| Example | Tags | What the run observes | What stays unproven |
+| --- | --- | --- | --- |
+| Azure HTTPS | SOC2 `CC6.7`, ISO27001 `A.8.24` | The HTTPS-only setting of each Azure storage account | Other Azure services and other providers, the minimum TLS version, key management |
+| Slack guests | SOC2 `CC6.3`, ISO27001 `A.5.18` | Whether each active Slack guest is a single-channel guest | Member and admin access, access reviews, removal of access, other systems |
+| Intune devices | SOC2 `CC6.1`, ISO27001 `A.8.24` | Encryption and a check-in within 30 days for each Intune managed device | Devices outside Intune, data stores, key management |
+| GitHub branch protection | SOC2 `CC8.1` | Protection with required reviews on the default branch of each active repository | Other branches, change authorization and testing, infrastructure and configuration changes |
+| Okta MFA | SOC2 `CC6.1`, `CC6.6`, ISO27001 `A.8.5` | MFA enrollment of each active Okta user | MFA enforcement in sign-on policies, other identity systems, network boundary controls |
+
+When your record must not claim the full criterion, remove the tag from your copy of the
+example. The other examples in this reference also carry framework tags. Review each tag in the
+same way before you copy an example. Remove a tag that the run cannot support.
+
 ## `@policy` decorator parameters
 
 | Parameter | Type | Required | Description |
