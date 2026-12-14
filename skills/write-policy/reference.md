@@ -3133,7 +3133,7 @@ The SDK ships these defaults in `calethia.policies.jamf`. Each default reads
 
 | Policy ID | Severity | SOC2 | ISO27001 | Passing condition |
 |-----------|----------|------|----------|-------------------|
-| `jamf.computers.filevault_enabled` | HIGH | `CC6.1`, `CC6.7` | `A.8.24` | The FileVault 2 state is `ENCRYPTED` |
+| `jamf.computers.filevault_enabled` | HIGH | `CC6.1` | `A.8.24` | The FileVault 2 state is `ENCRYPTED` |
 | `jamf.computers.os_version_supported` | MEDIUM | `CC7.1` | `A.8.8` | The macOS version is at or above `minimum_os_version` |
 | `jamf.computers.screen_lock_configured` | MEDIUM | `CC6.1` | `A.8.9` | A password is required on wake, and idle time and wake delay are within the limits |
 | `jamf.computers.managed_and_checking_in` | MEDIUM | `CC6.8` | `A.8.9` | The computer is managed and contacted Jamf Pro within `max_days_since_contact` days |
