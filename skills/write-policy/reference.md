@@ -292,7 +292,7 @@ control ID raises `ValueError` at import time.
 | `NIST_CSF` | `from calethia.frameworks import NIST_CSF` | `PR.AC-1`, `PR.AC-4` |
 | `GDPR` | `from calethia.frameworks import GDPR` | `Art.25`, `Art.30`, `Art.32` |
 | `HIPAA` | `from calethia.frameworks import HIPAA` | `164.308(a)(1)`, `164.312(a)(1)`, `164.312(b)` |
-| `PCI_DSS` | `from calethia.frameworks import PCI_DSS` | `6.2.1`, `7.1.1` |
+| `PCI_DSS` | `from calethia.frameworks import PCI_DSS` | `6.2.1`, `8.3.1` |
 
 Enumerate a full catalog programmatically:
 
