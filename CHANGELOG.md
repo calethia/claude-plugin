@@ -3,6 +3,16 @@
 All notable changes to the Calethia Claude Code plugin. Versions follow semver; the
 current version lives in `.claude-plugin/plugin.json`.
 
+## 0.18.4
+
+- `calethia:setup` attaches the AWS managed `SecurityAudit` policy to the AWS role, next to the
+  inline `CalethiaComplianceChecks` policy. The Calethia CloudFormation template attaches the
+  same two policies. An existing role passes the check when its only attached managed policy
+  is `SecurityAudit`. The reference tells the user that `SecurityAudit` can read some
+  configuration that may hold sensitive values, such as Lambda environment variables and
+  CloudFormation templates. It also says that the inline `lambda:ListFunctions` and
+  `lambda:GetFunction` actions return function environment variables.
+
 ## 0.18.3
 
 - `calethia:write-policy` explains how to justify a framework tag. The reference shows a
