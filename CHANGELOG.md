@@ -3,6 +3,14 @@
 All notable changes to the Calethia Claude Code plugin. Versions follow semver; the
 current version lives in `.claude-plugin/plugin.json`.
 
+## 0.22.0
+
+- `calethia:write-policy` documents `calethia.ramp`. The reference covers the three facade reads,
+  the model fields, the unavailable reason codes, the collection limits, the four default policies,
+  and one example.
+- `calethia:setup` connects Ramp through the dashboard. The user never enters the client secret in
+  the chat.
+
 ## 0.21.0
 
 - The new `calethia:linear` skill guides the read-only Linear connection, hosted starter runs,

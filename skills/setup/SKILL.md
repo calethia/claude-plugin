@@ -369,6 +369,7 @@ entries. Each entry has `provider`, `connect`, `fields`, `steps`, and `dashboard
 provider with the `status` `connected` or `degraded` is already connected. Steps 8.4 and 8.5
 count only a connection whose `provider` is a catalog `provider`. The list also shows Git
 repository tokens, such as `github_repo_<n>`. A Git repository token is not an integration.
+The catalog does not list `ramp`. Treat `ramp` as one more catalog provider in steps 8.2 to 8.5, and follow [ramp.md](ramp.md).
 
 On exit 1 or 2, show the one stderr line of the command word for word, and stop setup.
 
@@ -415,6 +416,7 @@ provider-side steps, the read-only permissions, and the `calethia connections` c
 | `entra` | [entra.md](entra.md) |
 | `okta` | [okta.md](okta.md) |
 | `google_workspace` | [google-workspace.md](google-workspace.md) |
+| `ramp` | [ramp.md](ramp.md) |
 
 **CLI or Terraform.** The `calethia:terraform-setup` skill connects `aws`, `gcp`, and `azure`
 with Terraform. Before the first of these providers, look for `.tf` files in the current Git

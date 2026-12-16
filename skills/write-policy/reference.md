@@ -347,6 +347,7 @@ This WebGL rule demonstrates AI functionality and has no security-framework mapp
 | `calethia.digitalocean` | DigitalOcean team Droplets, backup policies, firewalls, VPCs, load balancers, SSH keys, databases, Kubernetes clusters, projects, and tags (see [DigitalOcean](#digitalocean-calethiadigitalocean)) |
 | `calethia.openai` | OpenAI organization users, invites, projects, project service accounts, project API keys, and Admin API keys (see [OpenAI](#openai-calethiaopenai)) |
 | `calethia.linear` | Linear workspace settings, users, team memberships, and issues (see [Linear](#linear-calethialinear)) |
+| `calethia.ramp` | Ramp users, physical and virtual cards, and funds (see [Ramp](#ramp-calethiaramp)) |
 
 Confirm a module exists before importing it in generated code:
 `python -c "from calethia.<provider> import <service>"`. If it doesn't exist, tell the
@@ -1589,6 +1590,123 @@ def check_guests_not_admins() -> Result:
             fail(resource, f"Guest user {user.id} is a workspace admin")
         else:
             pass_(resource, f"Guest user {user.id} has no admin role")
+    return result()
+```
+
+An unavailable users population raises in `list_users()`, so the run is ERROR.
+
+## Ramp (`calethia.ramp`)
+
+### Connection and execution limits
+
+A Ramp connection binds one Ramp business.
+The customer enters the client ID and client secret of a Ramp developer app on the Calethia dashboard.
+The app needs the `business:read`, `users:read`, `departments:read`, `cards:read`, and `funds:read` scopes.
+Calethia stores both values in the encrypted per-organization credential store.
+Policies never receive them, and they never call Ramp.
+A run uses the connection only when the organization has exactly one enabled Ramp connection, and that connection is active.
+
+The trusted backend injects a collector bound to the business ID.
+Local `calethia run` rejects Ramp policies. Run Ramp policies through the Calethia platform.
+
+The provider only reads. It never writes to Ramp.
+The users list excludes suspended users.
+The physical card list excludes cards that are not activated. The virtual card list excludes terminated cards.
+The models hold no card digits, addresses, phone numbers, or balances.
+
+The collector requests 100 records on each page and reads at most 200 pages of each list.
+A page body above 2 MiB is invalid.
+The collector retries only a 429 response. In one run, it makes at most 3 retries and waits at most 120 seconds in total.
+It does not wait when Ramp asks for more than 60 seconds.
+A run stops sending requests after 600 seconds.
+A collection older than 24 hours, or with a collection time in the future, is stale.
+
+### Reads and resource types
+
+Import the three facade functions and the models directly from `calethia.ramp`.
+Import `ResourceTypes` from `calethia.resource_types`.
+Each read returns a complete, fresh population or raises an error.
+
+| Operation | Returns | Resource type |
+|---|---|---|
+| `list_users()` | `list[RampUser]` | `ResourceTypes.Ramp.USER` |
+| `list_cards()` | `list[RampCard]` | `ResourceTypes.Ramp.CARD` |
+| `list_funds()` | `list[RampFund]` | `ResourceTypes.Ramp.FUND` |
+
+### Models and fields
+
+Every model exposes `business_id`, `id`, `collected_at`, `contract_version`, and `.to_resource()` for finding attribution.
+
+| Model | Additional fields |
+|---|---|
+| `RampUser` | `email`, `role`, `status`, `department_id`, `manager_id`, `is_manager`, `scheduled_deactivation_date` |
+| `RampCard` | `kind`, `display_name`, `physical_state`, `suspended`, `terminated`, `fund_id`, `created_at`, `user_id`, `user_listed`, `user_role`, `user_status`, `user_manager_id` |
+| `RampFund` | `display_name`, `state`, `is_shareable`, `created_at`, `members`, `cards` |
+
+`role`, `status`, `kind`, `physical_state`, and `state` are enums: `RampUserRole`, `RampUserStatus`,
+`RampCardKind`, `RampPhysicalCardState`, and `RampFundState`.
+An enum value of `unavailable` means that Ramp supplied a value the contract does not know.
+A `None` value for `suspended` or `terminated` means that Ramp did not state it. Neither proves compliance.
+`RampFund.members` items are `RampFundMember` (`user_id`, `suspended_at`).
+`RampFund.cards` items are `RampFundCard` (`card_id`, `user_id`).
+Use `email` only as a join key and keep it out of findings.
+
+### Unavailable data
+
+A read never returns an authoritative empty list for missing data.
+A failed read raises `RampUnavailableError`, which `calethia.ramp` exports.
+Its `reason` is a `RampUnavailableReason` value:
+`connector_missing`, `provider_unreachable`, `provider_data`, `unsupported_contract_version`,
+`binding_mismatch`, `reconnect_required`, `access_denied`, `incomplete_population`,
+`unavailable_population`, `empty_population`, or `stale_population`.
+An empty users list is `empty_population`, because a Ramp business always has a user.
+The card and fund reads need the users read, so a users failure also fails them.
+The context records the incomplete population before it raises.
+Let the error surface as ERROR. Never catch it to record a pass, a skip, or an empty list.
+
+### Default policies
+
+The SDK ships four Ramp policies in `calethia.policies.ramp.policies`.
+
+| Policy ID | Function | Rule |
+|---|---|---|
+| `ramp.cards.no_active_cards_for_inactive_users` | `check_cards_no_active_cards_for_inactive_users` | Fails an open card of an inactive or suspended user; an open card without a holder in the users list is `NOT_EVALUATED` |
+| `ramp.users.admin_count_within_limit` | `check_users_admin_count_within_limit` | Fails every active admin and owner when the count exceeds the limit; `max_admins`, default 5, range 1 to 1000 |
+| `ramp.users.active_users_have_manager` | `check_users_active_users_have_manager` | Fails an active user without a manager; skips an owner without a manager |
+| `ramp.coverage.active_users_active_in_okta` | `check_coverage_active_users_active_in_okta` | Fails an active user whose email matches no Okta user or one inactive Okta user; a missing email or two matches are `NOT_EVALUATED`; needs an Okta connection too |
+
+### Example
+
+The example fails each active Ramp guest user.
+Like the default policies, it treats `USER_ACTIVE` and `USER_ONBOARDING` users as active.
+A guest role proves no part of a known criterion, so the example has no framework tag.
+
+```python
+# policies/ramp_no_active_guests.py
+from calethia import Result, Severity, fail, needs_review, pass_, policy, result, skip
+from calethia.ramp import RampUserRole, RampUserStatus, list_users
+from calethia.resource_types import ResourceTypes
+
+
+@policy(
+    id="ramp.users.reference_no_active_guests",
+    name="Ramp Has No Active Guest Users",
+    severity=Severity.MEDIUM,
+    resource_types=[ResourceTypes.Ramp.USER],
+    # No frameworks tag: a guest role proves no required part of a known criterion.
+)
+def check_no_active_guests() -> Result:
+    """Require that no active Ramp user has the guest role."""
+    for user in list_users():
+        resource = user.to_resource()
+        if user.status is RampUserStatus.UNAVAILABLE or user.role is RampUserRole.UNAVAILABLE:
+            needs_review(resource, f"User {user.id} has an unknown role or status")
+        elif user.status not in (RampUserStatus.USER_ACTIVE, RampUserStatus.USER_ONBOARDING):
+            skip(resource, f"User {user.id} is not active")
+        elif user.role is RampUserRole.GUEST_USER:
+            fail(resource, f"User {user.id} is an active guest")
+        else:
+            pass_(resource, f"User {user.id} is not a guest")
     return result()
 ```
 
