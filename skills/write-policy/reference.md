@@ -345,6 +345,7 @@ This WebGL rule demonstrates AI functionality and has no security-framework mapp
 | `calethia.auth0` | Auth0 tenant configuration, database password settings, and log stream metadata (see [Auth0](#auth0-calethiaauth0)) |
 | `calethia.datadog` | Datadog org users, roles with permissions, and SAML security settings (see [Datadog](#datadog-calethiadatadog)) |
 | `calethia.digitalocean` | DigitalOcean team Droplets, backup policies, firewalls, VPCs, load balancers, SSH keys, databases, Kubernetes clusters, projects, and tags (see [DigitalOcean](#digitalocean-calethiadigitalocean)) |
+| `calethia.openai` | OpenAI organization users, invites, projects, project service accounts, project API keys, and Admin API keys (see [OpenAI](#openai-calethiaopenai)) |
 
 Confirm a module exists before importing it in generated code:
 `python -c "from calethia.<provider> import <service>"`. If it doesn't exist, tell the
@@ -1304,6 +1305,153 @@ def check() -> Result:
 ```
 
 A read error in `list_kubernetes_clusters()` surfaces as ERROR, so the example cannot pass on missing data.
+
+## OpenAI (`calethia.openai`)
+
+### Connection and execution limits
+
+An OpenAI connection binds one OpenAI organization.
+The customer supplies an OpenAI Admin API key in the Calethia connection setup.
+Calethia validates the key with `GET /v1/organization` and binds the organization ID that OpenAI returns.
+Calethia rejects a key that belongs to a different organization.
+Calethia stores the key in the encrypted per-organization credential store.
+Policies never receive the key, and they never call OpenAI.
+A run uses the connection only when the organization has exactly one active OpenAI connection.
+
+The trusted backend injects a collector bound to the organization ID.
+Local `calethia run` rejects OpenAI policies, because OpenAI is a connector-injection provider.
+Run OpenAI policies through the Calethia platform.
+
+The provider only reads. It never writes to OpenAI.
+The collector reads six datasets: users, invites, projects, project service accounts,
+project API keys, and Admin API keys.
+The project list includes archived projects. The project API key list includes retained revoked keys.
+The collector reads the service accounts and the keys of each project only after a complete project list.
+The models hold no key values, names, or email addresses.
+A dataset response that repeats the Admin API key makes that dataset incomplete.
+
+The collector follows the `has_more` and `after` pagination of each list.
+It requests 100 records on each page. The Admin API key list uses the OpenAI default page size.
+One budget of 1,000 pages covers every dataset and every project in a run.
+A page body above 1 MiB is invalid.
+The collector retries only a 429 response.
+In one run, it makes at most 4 retries and waits at most 30 seconds in total.
+It retries one request at most 3 times.
+A population that reaches the page budget is incomplete.
+A collection older than 24 hours, or with a collection time in the future, is stale.
+
+### Reads and resource types
+
+Import the six facade functions and the models directly from `calethia.openai`.
+Import `ResourceTypes` from `calethia.resource_types`.
+Each read returns a complete, fresh population or raises an error.
+
+| Operation | Returns | Resource type |
+|---|---|---|
+| `list_users()` | `list[OrganizationUser]` | `ResourceTypes.OpenAI.USER` |
+| `list_invites()` | `list[Invite]` | `ResourceTypes.OpenAI.INVITE` |
+| `list_projects()` | `list[Project]` | `ResourceTypes.OpenAI.PROJECT` |
+| `list_project_service_accounts()` | `list[ProjectServiceAccount]` | `ResourceTypes.OpenAI.SERVICE_ACCOUNT` |
+| `list_project_api_keys()` | `list[ProjectApiKey]` | `ResourceTypes.OpenAI.API_KEY` |
+| `list_admin_api_keys()` | `list[AdminApiKey]` | `ResourceTypes.OpenAI.ADMIN_API_KEY` |
+
+The resource type strings are `OpenAI::Organization::User`, `OpenAI::Organization::Invite`,
+`OpenAI::Organization::Project`, `OpenAI::Project::ServiceAccount`, `OpenAI::Project::ApiKey`,
+and `OpenAI::Organization::AdminApiKey`.
+
+### Models and fields
+
+Every model exposes `organization_id` and `id`, and `.to_resource()` for finding attribution.
+Each timestamp is an integer of Unix seconds.
+
+| Model | Additional fields |
+|---|---|
+| `OrganizationUser` | `role`, `is_service_account`, `is_scim_managed`, `api_key_last_used_at`, `added_at` |
+| `Invite` | `role`, `status`, `created_at`, `expires_at`, `accepted_at`, `projects` |
+| `Project` | `status`, `created_at`, `archived_at` |
+| `ProjectServiceAccount` | `project_id`, `role`, `created_at` |
+| `ProjectApiKey` | `project_id`, `created_at`, `last_used_at`, `expires_at`, `deleted_at`, `status`, `owner_project_access`, `owner` |
+| `AdminApiKey` | `created_at`, `last_used_at`, `expires_at`, `owner` |
+
+`Invite.projects` holds the project memberships that the invite grants. Each item has `id` and `role`.
+`owner` holds the `type`, `id`, and `role` of the principal that owns the key.
+Text fields hold the OpenAI value as a string. The SDK does not restrict them to an enum.
+A field value of `None` means OpenAI supplied no value. It does not prove compliance.
+
+Resource IDs use the organization ID and the OpenAI IDs:
+`openai/<organization_id>/User/<id>`, `openai/<organization_id>/Invite/<id>`,
+`openai/<organization_id>/Project/<id>`,
+`openai/<organization_id>/Project/<project_id>/ServiceAccount/<id>`,
+`openai/<organization_id>/Project/<project_id>/ApiKey/<id>`, and
+`openai/<organization_id>/AdminApiKey/<id>`.
+
+### Unavailable data
+
+A read never returns an authoritative empty list for missing data.
+A missing collector raises `ProviderConfigurationError` with reason `connector_missing`.
+Other failures raise `ProviderEnumerationError` with one of these reasons:
+`provider_unavailable`, `invalid_collection`, `org_mismatch`, `unsupported_contract_version`,
+`stale_collection`, or `incomplete_population`.
+Both errors are available from `calethia.errors`.
+A denied, rate-limited, or page-limited dataset reaches the policy as `incomplete_population`.
+The context records the incomplete population and an error before it raises.
+Let the error surface as ERROR. Never catch it to record a pass, a skip, or an empty list.
+
+### Default policies
+
+The SDK ships five OpenAI policies in `calethia.policies.openai.policies`.
+A value outside the documented OpenAI contract gives `NEEDS_REVIEW` and never `PASS`.
+A parameter outside its range makes the run `ERROR`.
+
+| Policy ID | Function | Rule |
+|---|---|---|
+| `openai.api_keys.rotated_within_window` | `check_api_keys_rotated_within_window` | Fails an `active` project API key older than the limit; skips an `inactive` key; `max_key_age_days`, default 90, range 1 to 3650 |
+| `openai.api_keys.used_within_window` | `check_api_keys_used_within_window` | Fails an `active` project API key without a use, or a creation, within the limit; skips an `inactive` key; `max_unused_days`, default 90, range 1 to 3650 |
+| `openai.admin_keys.expiry_set` | `check_admin_keys_expiry_set` | Fails an Admin API key without `expires_at`; a key with `expires_at` passes |
+| `openai.users.owner_count_limited` | `check_users_owner_count_limited` | Fails every owner when the `owner` count exceeds the limit; skips a `reader`; a user without a role or with another role is `NEEDS_REVIEW` and blocks a pass; a list with no owner and no such user is `ERROR`; `max_owners`, default 3, range 1 to 1000 |
+| `openai.invites.no_stale_pending` | `check_invites_no_stale_pending` | Fails a `pending` invite older than the limit; skips an `accepted` or `expired` invite; `max_pending_days`, default 30, range 1 to 365 |
+
+A timestamp more than 5 minutes in the future gives `NEEDS_REVIEW` in the key and invite policies.
+
+### Example
+
+The example requires an expiry on each active project API key.
+The run observes the expiry of project API keys only, so the example has no framework tag.
+
+```python
+# policies/openai_project_keys_expiry_set.py
+from calethia import Result, Severity, fail, needs_review, pass_, policy, result, skip
+from calethia.openai import list_project_api_keys
+from calethia.resource_types import ResourceTypes
+
+
+@policy(
+    id="openai.api_keys.reference_expiry_set",
+    name="OpenAI Project API Keys Have an Expiry",
+    severity=Severity.MEDIUM,
+    resource_types=[ResourceTypes.OpenAI.API_KEY],
+    # No frameworks tag: key expiry proves only part of SOC 2 CC6.1.
+)
+def check_project_keys_expiry_set() -> Result:
+    """Require an expiry time on each active OpenAI project API key.
+
+    Mapping: SOC 2 (2017) CC6.1, partial, so no tag. The run observes the expiry
+    of project API keys only. It does not observe other credentials.
+    """
+    for key in list_project_api_keys():
+        resource = key.to_resource()
+        if key.status == "inactive":
+            skip(resource, f"Key {key.id} is inactive, so it cannot authenticate")
+        elif key.status != "active":
+            needs_review(resource, f"Key {key.id} has an unrecognized status")
+        elif key.expires_at is None:
+            fail(resource, f"Key {key.id} has no expiry")
+        else:
+            pass_(resource, f"Key {key.id} expires at Unix time {key.expires_at}")
+    return result()
+```
+
+An unavailable `project_api_keys` population raises in `list_project_api_keys()`, so the run is ERROR.
 
 ## Azure (`calethia.azure`)
 
