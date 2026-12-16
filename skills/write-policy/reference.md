@@ -346,6 +346,7 @@ This WebGL rule demonstrates AI functionality and has no security-framework mapp
 | `calethia.datadog` | Datadog org users, roles with permissions, and SAML security settings (see [Datadog](#datadog-calethiadatadog)) |
 | `calethia.digitalocean` | DigitalOcean team Droplets, backup policies, firewalls, VPCs, load balancers, SSH keys, databases, Kubernetes clusters, projects, and tags (see [DigitalOcean](#digitalocean-calethiadigitalocean)) |
 | `calethia.openai` | OpenAI organization users, invites, projects, project service accounts, project API keys, and Admin API keys (see [OpenAI](#openai-calethiaopenai)) |
+| `calethia.linear` | Linear workspace settings, users, team memberships, and issues (see [Linear](#linear-calethialinear)) |
 
 Confirm a module exists before importing it in generated code:
 `python -c "from calethia.<provider> import <service>"`. If it doesn't exist, tell the
@@ -1452,6 +1453,146 @@ def check_project_keys_expiry_set() -> Result:
 ```
 
 An unavailable `project_api_keys` population raises in `list_project_api_keys()`, so the run is ERROR.
+
+## Linear (`calethia.linear`)
+
+### Connection and execution limits
+
+A Linear connection binds one Linear workspace.
+The customer creates a personal API key with the Read permission only, then enters it in the Calethia connection setup.
+The customer can limit the key to selected teams.
+Calethia verifies the key with one query and binds the workspace ID that Linear returns.
+A reconnect rejects a key for a different workspace.
+Calethia stores the key encrypted for the organization.
+A run uses the connection only when exactly one Linear connection is not disabled, and that connection is active.
+
+Policies never receive the key, and they never call Linear.
+Local `calethia run` rejects Linear policies with `provider 'linear' is not supported by \`calethia run\``.
+Run Linear policies through the Calethia platform.
+
+The collector sends only queries. It never writes to Linear.
+It does not request issue titles, descriptions, comments, or attachments.
+It reads the workspace first, then users, team memberships, and issues.
+
+| Limit | Value |
+|---|---|
+| Page size for users and for team memberships | 250 |
+| Page size for issues | 100 |
+| Labels for each issue | 25. An issue with more labels makes the issue population incomplete |
+| Page requests in one run, retries included | 400 |
+| Collection time in one run | 300 seconds |
+| Timeout for one request | 15 seconds |
+| Response body | 1 MiB |
+| Retries in one run | 3, for rate limits with a `Retry-After` wait only |
+| Total retry wait in one run | 30 seconds |
+
+A population that reaches a limit is incomplete or unavailable. It never passes.
+
+### Reads and resource types
+
+Import the four facade functions, the models, and `LinearUnavailableError` from `calethia.linear`.
+Import `ResourceTypes` from `calethia.resource_types`.
+
+| Operation | Returns | Resource type |
+|---|---|---|
+| `get_workspace()` | `LinearWorkspace` | `ResourceTypes.Linear.WORKSPACE` |
+| `list_users()` | `list[LinearUser]` | `ResourceTypes.Linear.USER` |
+| `list_memberships()` | `list[LinearTeamMembership]` | `ResourceTypes.Linear.TEAM_MEMBERSHIP` |
+| `list_issues()` | `list[LinearIssue]` | `ResourceTypes.Linear.ISSUE` |
+
+The scope of every record is `teams_visible_to_key_owner`.
+Memberships and issues cover only the teams that the key can access.
+A finding about these records does not prove anything about other teams.
+`list_users()` includes disabled users. `list_issues()` can return an empty list from a complete read.
+
+### Models and fields
+
+Every model has `workspace_id`, `scope`, `collected_at`, `contract_version`, and `.to_resource()`.
+
+| Model | Additional fields |
+|---|---|
+| `LinearWorkspace` | `id`, `url_key`, `saml_enabled`, `scim_enabled` |
+| `LinearUser` | `id`, `email`, `active`, `admin`, `owner`, `guest`, `app`, `last_seen`, `teams` |
+| `LinearTeamMembership` | `user_id`, `team_id`, `team_key` |
+| `LinearIssue` | `id`, `identifier`, `team`, `priority`, `state_type`, `assignee_id`, `label_names`, `created_at`, `due_date`, `completed_at`, `sla_breaches_at` |
+
+Each item of `LinearUser.teams`, and `LinearIssue.team`, is a `LinearTeam` with `id` and `key`.
+`last_seen`, `assignee_id`, `due_date`, `completed_at`, and `sla_breaches_at` can be `None`.
+`None` does not prove compliance.
+Use `LinearUser.email` only as a join key, and keep it out of findings.
+The evidence of a run and the model `repr` omit the email.
+
+Resource IDs use the workspace ID and the Linear IDs:
+`linear/<workspace_id>/workspace`, `linear/<workspace_id>/user/<id>`,
+`linear/<workspace_id>/team_membership/<user_id>/<team_id>`, and `linear/<workspace_id>/issue/<id>`.
+
+### Unavailable data
+
+A read returns a population that is complete and at most 24 hours old, or it raises `LinearUnavailableError`.
+That error is a `ProviderEnumerationError`. A collection time in the future is also stale.
+Its `reason` holds one `LinearUnavailableReason` value:
+
+| Reason | Cause |
+|---|---|
+| `connector_missing` | The run has no Linear collector |
+| `provider_unreachable` | The collector failed |
+| `provider_data` | The collection is invalid, or it holds duplicate records or teams |
+| `unsupported_contract_version` | The collection version is unknown |
+| `binding_mismatch` | The data belongs to a different workspace |
+| `reconnect_required` | Linear rejected the key |
+| `unavailable_population` | The collector did not read the population, for example after a failed workspace read or a workspace mismatch during collection |
+| `incomplete_population` | A page read failed, or a limit stopped the read |
+| `empty_population` | The workspace or user population is empty |
+| `stale_population` | The collection is too old |
+
+A failed membership read also makes `list_users()` incomplete.
+The context records the incomplete population before it raises.
+Let the error surface as ERROR, or record it with `error()`. Never catch it to record a pass, a skip, or an empty list.
+
+### Default policies
+
+The SDK ships five Linear policies in `calethia.policies.linear.policies`.
+Each framework tag has `strength="partial"`.
+A parameter outside its range makes the run ERROR.
+
+| Policy ID | Tag | Rule |
+|---|---|---|
+| `linear.workspace.sso_enabled` | SOC 2 CC6.1 | Fails a workspace without SAML. A pass does not prove that SAML is the only login method |
+| `linear.users.active_recently` | SOC 2 CC6.2 | Fails an active user not seen within `max_inactive_days` (default 90, range 1 to 3650); skips disabled and app users; a missing or future `last_seen` is `NEEDS_REVIEW` |
+| `linear.users.admin_count_limited` | SOC 2 CC6.3 | Fails every active admin or owner when their count exceeds `max_admins` (default 5, range 1 to 1000); app users do not count; a list with no active admin is ERROR |
+| `linear.users.okta_identity_active` | SOC 2 CC6.2 | Matches each active, non-app user to Okta by email; fails no match or an inactive Okta user; a missing email, several matches, or an unknown status is `NEEDS_REVIEW`; needs an Okta connection |
+| `linear.issues.security_issues_within_due_date` | SOC 2 CC7.4 | Judges issues with the `label` label (default `security`, 1 to 80 characters, case ignored) against the SLA breach time, or else the due date; fails a late or overdue issue; a canceled issue, an issue without a target date, or no labeled issue is `NEEDS_REVIEW` |
+
+### Example
+
+```python
+# policies/linear_guests_not_admins.py
+from calethia import Result, Severity, fail, pass_, policy, result, skip
+from calethia.linear import list_users
+from calethia.resource_types import ResourceTypes
+
+
+@policy(
+    id="linear.users.reference_guests_not_admins",
+    name="Linear Guests Are Not Workspace Admins",
+    severity=Severity.MEDIUM,
+    resource_types=[ResourceTypes.Linear.USER],
+    # No frameworks tag: this rule proves only a small part of SOC 2 CC6.3.
+)
+def check_guests_not_admins() -> Result:
+    """Fail an active Linear guest that holds the admin or owner flag."""
+    for user in list_users():
+        resource = user.to_resource()
+        if not user.active or not user.guest:
+            skip(resource, f"User {user.id} is not an active guest")
+        elif user.admin or user.owner:
+            fail(resource, f"Guest user {user.id} is a workspace admin")
+        else:
+            pass_(resource, f"Guest user {user.id} has no admin role")
+    return result()
+```
+
+An unavailable users population raises in `list_users()`, so the run is ERROR.
 
 ## Azure (`calethia.azure`)
 

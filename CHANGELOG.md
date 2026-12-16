@@ -3,6 +3,12 @@
 All notable changes to the Calethia Claude Code plugin. Versions follow semver; the
 current version lives in `.claude-plugin/plugin.json`.
 
+## 0.20.0
+
+- `calethia:write-policy` documents `calethia.linear`. The reference covers the four facade reads,
+  the model fields, the visible-teams scope, the unavailable reason codes, the read-only API key,
+  the collection limits, the five default policies, and one example.
+
 ## 0.19.0
 
 - New skill `calethia:terraform-setup` connects AWS, Google Cloud, or Azure with Terraform. Each
