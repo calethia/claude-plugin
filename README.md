@@ -12,6 +12,7 @@ policies — grounded in the real `calethia` SDK and CLI, not generic guidance.
 | `calethia:write-policy` | Scaffold and author a new `@policy` from a compliance requirement, including a policy that asks a model to read a screenshot or document fact with `calethia.ai` |
 | `calethia:fix-policy` | Resolve `calethia lint` errors (CAL001–CAL029), `calethia run` failures, and AI review or error findings |
 | `calethia:evaluate-results` | Interpret `calethia run` / `calethia coverage` output, prioritize fixes, and tell a technical coverage gap apart from a narrative one a written policy document closes |
+| `calethia:linear` | Connect Linear with a read-only key, run hosted starter policies, and fix findings |
 | `calethia:export-controls` | Export every control and its Calethia status for a framework to a local CSV |
 | `calethia:write-framework` | Scaffold and lint a customer-authored compliance framework pack |
 | `calethia:checklist` | Ask what is next on a framework checklist, attest an item with `calethia checklist attest`, and lint the checklist files |

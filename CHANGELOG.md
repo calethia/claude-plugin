@@ -3,6 +3,12 @@
 All notable changes to the Calethia Claude Code plugin. Versions follow semver; the
 current version lives in `.claude-plugin/plugin.json`.
 
+## 0.21.0
+
+- The new `calethia:linear` skill guides the read-only Linear connection, hosted starter runs,
+  and fixes for the five Linear policies. Enter the Linear key only in the Calethia dashboard.
+- `calethia connections create linear` opens the dashboard connect page and waits for the connection.
+
 ## 0.20.0
 
 - `calethia:write-policy` documents `calethia.linear`. The reference covers the four facade reads,
