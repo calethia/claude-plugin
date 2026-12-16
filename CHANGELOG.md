@@ -3,6 +3,19 @@
 All notable changes to the Calethia Claude Code plugin. Versions follow semver; the
 current version lives in `.claude-plugin/plugin.json`.
 
+## 0.19.0
+
+- New skill `calethia:terraform-setup` connects AWS, Google Cloud, or Azure with Terraform. Each
+  cloud has one Terraform block that Claude adapts to the user's repository and state backend:
+  the AWS role `CalethiaComplianceReadOnly`, the Google Cloud custom role and service account,
+  or the Entra application, service principal, Reader assignment, and federated credential. The
+  blocks grant the same access as the CLI references of `calethia:setup`. No block creates a
+  service account key or a client secret. The skill shows the plan and what Calethia can read,
+  applies only after the user agrees, connects with `calethia connections create`, and confirms
+  the `connected` status. It adds an `import` block for a resource from the CLI path.
+- `calethia:setup` step 8.3 offers Terraform for `aws`, `gcp`, and `azure`. When the repository
+  holds Terraform, the step offers Terraform first. Otherwise it asks "CLI or Terraform?" once.
+
 ## 0.18.4
 
 - `calethia:setup` attaches the AWS managed `SecurityAudit` policy to the AWS role, next to the

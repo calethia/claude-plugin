@@ -8,6 +8,7 @@ policies — grounded in the real `calethia` SDK and CLI, not generic guidance.
 | Skill | Use it to |
 |-------|-----------|
 | `calethia:setup` | Install the `calethia` CLI, sign in to your organization, create and connect your policy repository, and connect your integrations: say "Set up Calethia for <organization URL>" |
+| `calethia:terraform-setup` | Connect AWS, Google Cloud, or Azure with Terraform in your own repository and state backend, then confirm the connection |
 | `calethia:write-policy` | Scaffold and author a new `@policy` from a compliance requirement, including a policy that asks a model to read a screenshot or document fact with `calethia.ai` |
 | `calethia:fix-policy` | Resolve `calethia lint` errors (CAL001–CAL029), `calethia run` failures, and AI review or error findings |
 | `calethia:evaluate-results` | Interpret `calethia run` / `calethia coverage` output, prioritize fixes, and tell a technical coverage gap apart from a narrative one a written policy document closes |

@@ -416,6 +416,12 @@ provider-side steps, the read-only permissions, and the `calethia connections` c
 | `okta` | [okta.md](okta.md) |
 | `google_workspace` | [google-workspace.md](google-workspace.md) |
 
+**CLI or Terraform.** The `calethia:terraform-setup` skill connects `aws`, `gcp`, and `azure`
+with Terraform. Before the first of these providers, look for `.tf` files in the current Git
+repository. When the repository holds Terraform, offer Terraform first. Otherwise, ask the user
+"CLI or Terraform?" once, and use the answer for each of these providers. For Terraform, use
+the `calethia:terraform-setup` skill, which comes back to step 8.4.
+
 For another provider, read `connect` from the catalog entry of the provider. Follow the matching
 section of [connect-kinds.md](connect-kinds.md):
 
