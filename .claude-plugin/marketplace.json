@@ -8,7 +8,7 @@
     {
       "name": "calethia",
       "source": "./",
-      "description": "Skills for setup, Terraform cloud connections, compliance policies, Linear compliance, control exports, custom frameworks, framework checklists, and AWS installs. Includes calethia:setup, calethia:terraform-setup, calethia:write-policy, calethia:fix-policy, calethia:evaluate-results, calethia:linear, calethia:export-controls, calethia:write-framework, calethia:checklist, calethia:install-aws-on-prem, and calethia:uninstall-aws-on-prem.",
+      "description": "Skills for setup, Terraform cloud connections, compliance policies, Linear compliance, control exports, custom frameworks, framework checklists, auditor request lists, and AWS installs. Includes calethia:setup, calethia:terraform-setup, calethia:write-policy, calethia:fix-policy, calethia:evaluate-results, calethia:linear, calethia:export-controls, calethia:write-framework, calethia:checklist, calethia:answer-pbc-request, calethia:install-aws-on-prem, and calethia:uninstall-aws-on-prem.",
       "author": {
         "name": "Calethia"
       },

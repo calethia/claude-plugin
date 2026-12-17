@@ -3,6 +3,14 @@
 All notable changes to the Calethia Claude Code plugin. Versions follow semver; the
 current version lives in `.claude-plugin/plugin.json`.
 
+## 0.24.0
+
+- The new `calethia:answer-pbc-request` skill drafts answers to an auditor's request list. It reads
+  a CSV or XLSX list, maps each row to controls, findings, documents, runs, signed evidence, and
+  checklist attestations through the MCP server, and writes `pbc-response-<date>.csv` with one
+  answer and its links for each row. A row without a match says "no evidence found" and names the
+  closest control. The engineer reviews the file and sends it to the auditor.
+
 ## 0.23.0
 
 - `calethia:write-policy` documents `calethia.tailscale`. The reference covers the four facade reads,
