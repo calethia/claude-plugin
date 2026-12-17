@@ -348,6 +348,7 @@ This WebGL rule demonstrates AI functionality and has no security-framework mapp
 | `calethia.openai` | OpenAI organization users, invites, projects, project service accounts, project API keys, and Admin API keys (see [OpenAI](#openai-calethiaopenai)) |
 | `calethia.linear` | Linear workspace settings, users, team memberships, and issues (see [Linear](#linear-calethialinear)) |
 | `calethia.ramp` | Ramp users, physical and virtual cards, and funds (see [Ramp](#ramp-calethiaramp)) |
+| `calethia.tailscale` | Tailscale devices, users, tailnet settings, and policy file rules for one tailnet (see [Tailscale](#tailscale-calethiatailscale)) |
 
 Confirm a module exists before importing it in generated code:
 `python -c "from calethia.<provider> import <service>"`. If it doesn't exist, tell the
@@ -1711,6 +1712,186 @@ def check_no_active_guests() -> Result:
 ```
 
 An unavailable users population raises in `list_users()`, so the run is ERROR.
+
+## Tailscale (`calethia.tailscale`)
+
+### Connection and execution limits
+
+A Tailscale connection binds one tailnet, named by its tailnet ID, such as `T1234CNTRL` or a legacy ID such as `example.com`.
+The customer creates an OAuth client in the Tailscale admin console.
+The client needs the `devices:core:read`, `devices:posture_attributes:read`, `users:read`, `policy_file:read`, and `feature_settings:read` scopes.
+The token request names all five scopes, so a client without one of them cannot connect.
+The customer enters the tailnet ID, the client ID, and the client secret on the Calethia dashboard.
+Calethia stores the three values in the encrypted per-organization credential store.
+Access tokens stay in memory. Policies never receive the client secret or a token, and they never call Tailscale.
+A run uses the connection only when the organization has exactly one Tailscale connection that is not disabled, and that connection is active.
+
+The trusted backend injects a collector bound to the tailnet ID.
+Local `calethia run` rejects Tailscale policies. Run Tailscale policies through the Calethia platform.
+
+The provider only reads. It never writes to the tailnet.
+The collector sends one GET request for each population. Tailscale does not page these reads.
+A response body above 4 MiB makes the population unavailable.
+The collector retries only a 429 response. In one run, it makes at most 3 retries and waits at most 30 seconds in total.
+A collection that is one hour old or older, or that has a collection time in the future, is stale.
+
+The users read includes shared users. It holds no login names and no display names.
+The devices read includes external devices that other tailnets share into the tailnet.
+The policy file read keeps only the `acls`, `grants`, and `ssh` sections. It drops every other section.
+Rule selectors can hold login names and IP addresses. Keep them out of finding messages.
+
+### Reads and resource types
+
+Import the four facade functions, the models, and `TailscaleUnavailableError` from `calethia.tailscale`.
+Import `ResourceTypes` from `calethia.resource_types`.
+Each read returns a complete, fresh population or raises an error.
+
+| Operation | Returns | Resource type |
+|---|---|---|
+| `list_devices()` | `list[TailscaleDevice]` | `ResourceTypes.Tailscale.DEVICE` |
+| `list_users()` | `list[TailscaleUser]` | `ResourceTypes.Tailscale.USER` |
+| `get_settings()` | `TailscaleSettings` | `ResourceTypes.Tailscale.SETTINGS` |
+| `get_policy_file()` | `TailscalePolicyFile` | `ResourceTypes.Tailscale.POLICY_FILE` |
+
+Each rule of the policy file has the resource type `ResourceTypes.Tailscale.POLICY_RULE`.
+A policy that records findings on rules declares both policy file types.
+
+### Models and fields
+
+Every model has `tailnet_id`, `collected_at`, `contract_version`, and `.to_resource()`.
+
+| Model | Additional fields |
+|---|---|
+| `TailscaleDevice` | `id`, `name`, `os`, `client_version`, `update_available`, `key_expiry_disabled`, `expires`, `authorized`, `is_external`, `tags`, `last_seen`, `connected_to_control` |
+| `TailscaleUser` | `id`, `role`, `status`, `type` |
+| `TailscaleSettings` | `devices_approval_on`, `users_approval_on`, `devices_key_duration_days` |
+| `TailscalePolicyFile` | `etag`, `acls`, `grants`, `ssh` |
+| `TailscaleAclRule` | `section`, `index`, `src`, `dst`, `src_posture`, `action`, `proto` |
+| `TailscaleGrantRule` | `section`, `index`, `src`, `dst`, `src_posture`, `ip`, `app`, `via` |
+| `TailscaleSshRule` | `section`, `index`, `src`, `dst`, `src_posture`, `action`, `users`, `check_period`, `accept_env` |
+
+A field value of `None` means that Tailscale did not state the value. `None` never proves compliance.
+Two `None` values have a known meaning in the Tailscale API.
+`last_seen` is `None` while `connected_to_control` is true.
+Tailscale omits `tags` for an untagged device, so `tags` is `None` for an untagged device.
+A policy file section of `None` is unknown. An empty tuple is a known, empty section.
+`section` is a `TailscalePolicySection` value: `acls`, `grants`, or `ssh`.
+`index` is the position of the rule in its section, so a reorder of the rules changes the rule IDs.
+`TailscaleUser.role`, `status`, and `type` hold the text values of the Tailscale API.
+The roles are `owner`, `member`, `admin`, `it-admin`, `network-admin`, `billing-admin`, and `auditor`.
+The statuses are `active`, `idle`, `suspended`, `needs-approval`, and `over-billing-limit`.
+The types are `member` and `shared`.
+
+Resource IDs start with the tailnet ID:
+`tailscale/<tailnet_id>/device/<id>`, `tailscale/<tailnet_id>/user/<id>`, `tailscale/<tailnet_id>/settings`,
+`tailscale/<tailnet_id>/policy_file`, and `tailscale/<tailnet_id>/policy_file/<section>/<index>`.
+
+### Unavailable data
+
+A failed read raises `TailscaleUnavailableError`. That error is a `ProviderEnumerationError`.
+Each population fails on its own, so a failed users read does not fail the devices read.
+The context records the incomplete population before it raises.
+Its `reason` holds one `TailscaleUnavailableReason` value:
+
+| Reason | Cause |
+|---|---|
+| `connector_missing` | The run has no Tailscale collector |
+| `provider_unreachable` | The collector failed |
+| `provider_data` | The collection is invalid, or it holds duplicate records |
+| `unsupported_contract_version` | The collection version is unknown |
+| `binding_mismatch` | The data belongs to a different tailnet |
+| `reconnect_required` | Tailscale rejected the OAuth client |
+| `access_denied` | Tailscale denied the read, for example because the client lacks a scope |
+| `unavailable_population` | The collector did not read the full population, for example after a rate limit or an oversize response |
+| `stale_population` | The collection is too old |
+
+A complete read can return an empty list. The facade does not raise for an empty list.
+Your policy decides what an empty population means. Write that rule explicitly, and never record a pass for it.
+Let the error surface as ERROR, or record it with `error()`. Never catch it to record a pass, a skip, or an empty list.
+
+### Default policies
+
+The SDK ships five Tailscale default policies as starter policies.
+`calethia init --starter` writes them when the starter profile selects SOC 2 or ISO 27001 and the `tailscale` provider.
+Each framework tag is a partial mapping.
+Each policy records ERROR for an unavailable read.
+An unknown value records a `NOT_EVALUATED` finding, and the run never passes it. A known failure keeps the run at FAIL.
+
+| Policy ID | SOC 2 | ISO 27001 | Rule |
+|---|---|---|---|
+| `tailscale.devices.key_expiry_enabled` | `CC6.1` | `A.8.5` | Fails an untagged device with key expiry disabled; skips tagged and external devices |
+| `tailscale.devices.client_up_to_date` | `CC7.1` | `A.8.8` | Fails a device with a Tailscale client update available; skips external devices |
+| `tailscale.tailnet.device_approval_required` | `CC6.2` | `A.5.18` | Fails the tailnet when device approval is off |
+| `tailscale.tailnet.user_approval_required` | `CC6.2` | `A.5.18` | Fails the tailnet when user approval is off |
+| `tailscale.policy_file.no_allow_all` | `CC6.6` | `A.8.22` | Fails each `acls` rule from `*` to `*:*`, and each `grants` rule from `*` to `*` with `*` in `ip`; leaves the `ssh` section unread |
+
+### Example
+
+The example limits the users who can change the tailnet.
+It counts the users with the `owner`, `admin`, `it-admin`, or `network-admin` role and an `active` or `idle` status.
+It handles each case separately:
+
+- An unavailable users read records ERROR.
+- An empty users list records ERROR, because a tailnet always has an owner.
+- An unknown role, or an unknown status on an admin role, records `NOT_EVALUATED`. Unknown means that Tailscale did not state the value, or that the example does not know it. The example also records an error, unless the known admins already exceed the limit.
+
+An admin count proves only a part of SOC 2 CC6.3, so the example has no framework tag.
+
+```python
+# policies/tailscale_admin_count_limited.py
+from calethia import Result, Severity, error, fail, not_evaluated, pass_, policy, result, skip
+from calethia.resource_types import ResourceTypes
+from calethia.tailscale import TailscaleUnavailableError, TailscaleUser, list_users
+
+MAX_ADMINS = 3
+ADMIN_ROLES = frozenset({"owner", "admin", "it-admin", "network-admin"})
+OTHER_ROLES = frozenset({"member", "billing-admin", "auditor"})
+ACCESS_STATUSES = frozenset({"active", "idle"})
+NO_ACCESS_STATUSES = frozenset({"suspended", "needs-approval", "over-billing-limit"})
+
+
+@policy(
+    id="tailscale.users.reference_admin_count_limited",
+    name="Tailscale Admin Count Is Limited",
+    severity=Severity.MEDIUM,
+    resource_types=[ResourceTypes.Tailscale.USER],
+    # No frameworks tag: an admin count proves only a part of SOC 2 CC6.3.
+)
+def check_admin_count_limited() -> Result:
+    """Fail every tailnet admin when more than MAX_ADMINS users can change the tailnet."""
+    try:
+        users = list_users()
+    except TailscaleUnavailableError as exc:
+        error(f"Tailscale users are unavailable ({exc.reason})")
+        return result()
+    if not users:
+        error("Tailscale listed no users, but a tailnet always has an owner")
+        return result()
+
+    admins: list[TailscaleUser] = []
+    unknown = 0
+    for user in users:
+        resource = user.to_resource()
+        if user.role in OTHER_ROLES:
+            skip(resource, f"User {user.id} has no admin role")
+        elif user.role not in ADMIN_ROLES or user.status not in ACCESS_STATUSES | NO_ACCESS_STATUSES:
+            unknown += 1
+            not_evaluated(resource, f"User {user.id} has an unknown role or status")
+        elif user.status in NO_ACCESS_STATUSES:
+            skip(resource, f"Admin {user.id} cannot access the tailnet")
+        else:
+            admins.append(user)
+
+    for admin in admins:
+        if len(admins) > MAX_ADMINS:
+            fail(admin.to_resource(), f"Admin {admin.id} is one of {len(admins)} admins; the limit is {MAX_ADMINS}")
+        else:
+            pass_(admin.to_resource(), f"Admin {admin.id} is within the limit of {MAX_ADMINS} admins")
+    # An unknown user can only raise the count, so it cannot change a FAIL.
+    if unknown and len(admins) <= MAX_ADMINS:
+        error(f"The role or status of {unknown} Tailscale user(s) is unknown")
+    return result()
+```
 
 ## Azure (`calethia.azure`)
 

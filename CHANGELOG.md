@@ -3,6 +3,13 @@
 All notable changes to the Calethia Claude Code plugin. Versions follow semver; the
 current version lives in `.claude-plugin/plugin.json`.
 
+## 0.23.0
+
+- `calethia:write-policy` documents `calethia.tailscale`. The reference covers the four facade reads,
+  the model fields, the OAuth client scopes, the unavailable reason codes, the collection limits, the
+  five default policies, and one example. The example handles an unavailable read, an empty users
+  list, and an unknown role or status separately.
+
 ## 0.22.0
 
 - `calethia:write-policy` documents `calethia.ramp`. The reference covers the three facade reads,
