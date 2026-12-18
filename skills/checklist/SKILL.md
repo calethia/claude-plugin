@@ -81,7 +81,7 @@ ID, title, and guidance, and say why it is open:
 | `expired` | The attestation is past its `valid_until` date. Attest again. |
 | reason `no_pull_request` | A commit changed the state file without a merged pull request. Change the file, such as its note, and merge through a pull request. |
 | reason `attribution_unavailable` | Calethia could not find the pull request that merged the file, or its merger. The next sync tries again. If the reason stays, change the file, such as its note, and merge through a pull request. |
-| reason `evidence_unresolved` | No `DocumentRef` of the attestation names an active document of the organization. Add the document to Calethia, or restore an archived document. |
+| reason `evidence_unresolved` | No `DocumentRef` of the attestation names an active document of the organization, and no `EvidenceFileRef` names a file that the organization uploaded. Add the document or upload the file to Calethia, or restore an archived document. |
 | `done` | Complete. `basis` is `derived` (a rule) or `attested` (a merged attestation). |
 | `not_applicable` | A merged state file declares that the item does not apply. |
 
@@ -128,13 +128,15 @@ calethia checklist attest <framework> <item ID> --by <email> --note "<note>" --e
 ```
 
 - `--by` and `--note` are required. `--valid-until` is optional. Repeat `--evidence` for each
-  reference: `doc:<document key>` or `url:<URL>`.
-- An item that declares aspects needs an approved document as evidence and a pull request that
-  a second person merges. The CLI refuses such an item without a `doc:` reference. Calethia does
+  reference: `doc:<document key>`, `url:<URL>`, or `file:<sha256>` of an uploaded evidence file.
+  A `file:` value is 64 lowercase hex characters. Never change its case.
+- An item that declares aspects needs an approved document or an uploaded file as evidence, and a
+  pull request that a second person merges. The CLI refuses such an item without a `doc:` or
+  `file:` reference. Calethia does
   not refuse a self-merge. The review rules of the repository control who merges, so tell the
   user to require an approving review from a person other than the author.
 - The CLI refuses an unknown item and an item that is not attestable.
-- With the `framework_checklists` flag on, an attestation of an item with aspects also counts toward control coverage. It needs a signed evidence event, a date not past `valid_until`, a `DocumentRef` to an active document, and a merged pull request with its merger. A control counts an aspect only when every mapped CCF control that carries the aspect is attested.
+- With the `framework_checklists` flag on, an attestation of an item with aspects also counts toward control coverage. It needs a signed evidence event, a date not past `valid_until`, a `DocumentRef` to an active document or an `EvidenceFileRef` to an uploaded file, and a merged pull request with its merger. A control counts an aspect only when every mapped CCF control that carries the aspect is attested.
 
 ## 6. Lint the checklist files
 
@@ -153,6 +155,7 @@ calethia checklist lint --format json
 | CAL035 | `scope.py` does not extract. |
 | CAL036 | The directory under `checklists/` names no known framework. |
 | CAL037 | A state file does not extract for another reason. |
+| CAL038 | An `EvidenceFileRef` value is not 64 lowercase hex characters. |
 
 Fix each finding, and run the lint again until it reports no finding.
 
