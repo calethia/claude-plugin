@@ -3,6 +3,11 @@
 All notable changes to the Calethia Claude Code plugin. Versions follow semver; the
 current version lives in `.claude-plugin/plugin.json`.
 
+## 0.28.0
+
+- The `setup` and `write-policy` skills describe endpoint verification for Google Workspace: the
+  optional devices scope, the three setup steps, and the device count on the connect page.
+
 ## 0.27.0
 
 - The new `calethia:run-risk-assessment` skill runs the annual risk assessment with you. It reads the

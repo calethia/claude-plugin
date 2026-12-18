@@ -326,7 +326,7 @@ This WebGL rule demonstrates AI functionality and has no security-framework mapp
 | `calethia.okta` | e.g. `users` |
 | `calethia.cloudflare` | e.g. `dns` |
 | `calethia.gmail` | e.g. `email_security` |
-| `calethia.google_workspace` | e.g. `iam` |
+| `calethia.google_workspace` | e.g. `iam`. Device policies need the optional `cloud-identity.devices.readonly` scope and endpoint verification on each computer |
 | `calethia.resend` | e.g. `domains` |
 | `calethia.snowflake` | e.g. `account` |
 | `calethia.bloomfire` | knowledge-base checks |

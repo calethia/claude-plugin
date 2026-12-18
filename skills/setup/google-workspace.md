@@ -35,6 +35,11 @@ when it connects:
 The `cloud-identity.devices.readonly` scope is optional. Without the scope, the connection stays
 valid. Calethia then skips the collection of endpoint verification devices.
 
+Endpoint verification must run before a device appears. Turn it on in the Admin console
+(**Devices > Mobile & endpoints > Settings > Universal settings**), install the Chrome extension
+and the helper app on each computer, and add the devices scope to the delegation. The connect page
+then shows the count of desktop devices and the last sync time.
+
 Gmail has no read-only scope for settings. Calethia uses `gmail.settings.basic` and only reads.
 
 ## 2. Create the service account
