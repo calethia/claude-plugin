@@ -89,11 +89,16 @@ Choose the work from the `rule` kind and `attestable`:
 
 - `requirement_covered`: a requirement item. A policy closes it. Use the `calethia:write-policy`
   skill with the requirement ID from the rule.
+- `requirement_tested`: a passing policy test of the requirement closes it. An attestation or
+  a document does not close it. Use the `calethia:write-policy` skill with the requirement ID.
 - `document_attests`: an approved narrative document closes it. Use the document step of
   `calethia:write-policy` to link or generate the document.
 - `integration_connected` or `repository_connected`: use `calethia:setup` to connect the system.
 - `engagement_active` or `access_certification_completed`: an administrator records the audit
   engagement or completes an access review in the Calethia dashboard.
+- `endpoint_devices_reported`: a policy run in the last `within_days` days must report an
+  endpoint device from Jamf, Intune, or Google Workspace endpoint verification. A connection
+  alone does not close it. Use `calethia:setup` to connect the source, then run the policies.
 - `scope_declared`: write `checklists/<slug>/scope.py`. The platform does not read the scope
   file yet, so the item stays open. `calethia checklist lint` checks the file.
 - No rule and `attestable` true: an attestable item. Continue with step 5.

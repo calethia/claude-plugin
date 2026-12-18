@@ -3,6 +3,11 @@
 All notable changes to the Calethia Claude Code plugin. Versions follow semver; the
 current version lives in `.claude-plugin/plugin.json`.
 
+## 0.25.0
+
+- `calethia:checklist` routes the `requirement_tested` and `endpoint_devices_reported` rule kinds.
+  An attestation, a document, or a connection alone does not close these items.
+
 ## 0.24.0
 
 - The new `calethia:answer-pbc-request` skill drafts answers to an auditor's request list. It reads
