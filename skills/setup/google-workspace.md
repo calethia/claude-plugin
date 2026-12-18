@@ -30,6 +30,10 @@ when it connects:
 - `https://www.googleapis.com/auth/admin.reports.audit.readonly`
 - `https://www.googleapis.com/auth/cloud-identity.groups.readonly`
 - `https://www.googleapis.com/auth/gmail.settings.basic`
+- `https://www.googleapis.com/auth/cloud-identity.devices.readonly`
+
+The `cloud-identity.devices.readonly` scope is optional. Without the scope, the connection stays
+valid. Calethia then skips the collection of endpoint verification devices.
 
 Gmail has no read-only scope for settings. Calethia uses `gmail.settings.basic` and only reads.
 
@@ -56,7 +60,7 @@ Admin console at `https://admin.google.com`:
 4. Enter the scopes of step 1, separated by commas:
 
    ```text
-   https://www.googleapis.com/auth/admin.directory.user.readonly,https://www.googleapis.com/auth/admin.directory.group.readonly,https://www.googleapis.com/auth/admin.directory.orgunit.readonly,https://www.googleapis.com/auth/admin.directory.rolemanagement.readonly,https://www.googleapis.com/auth/admin.reports.audit.readonly,https://www.googleapis.com/auth/cloud-identity.groups.readonly,https://www.googleapis.com/auth/gmail.settings.basic
+   https://www.googleapis.com/auth/admin.directory.user.readonly,https://www.googleapis.com/auth/admin.directory.group.readonly,https://www.googleapis.com/auth/admin.directory.orgunit.readonly,https://www.googleapis.com/auth/admin.directory.rolemanagement.readonly,https://www.googleapis.com/auth/admin.reports.audit.readonly,https://www.googleapis.com/auth/cloud-identity.groups.readonly,https://www.googleapis.com/auth/gmail.settings.basic,https://www.googleapis.com/auth/cloud-identity.devices.readonly
    ```
 
 5. Select **Authorize**. Add no other scope.
