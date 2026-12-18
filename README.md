@@ -15,7 +15,7 @@ policies — grounded in the real `calethia` SDK and CLI, not generic guidance.
 | `calethia:linear` | Connect Linear with a read-only key, run hosted starter policies, and fix findings |
 | `calethia:export-controls` | Export every control and its Calethia status for a framework to a local CSV |
 | `calethia:write-framework` | Scaffold and lint a customer-authored compliance framework pack |
-| `calethia:checklist` | Ask what is next on a framework checklist, attest an item with `calethia checklist attest`, and lint the checklist files |
+| `calethia:checklist` | Ask what is next on a framework checklist, attest an item with `calethia checklist attest`, lint the checklist files, and get an ordered audit readiness plan |
 | `calethia:answer-pbc-request` | Draft an answer with links for each row of an auditor's request list (CSV or XLSX) from Calethia controls, findings, documents, runs, evidence, and checklist attestations, and write `pbc-response-<date>.csv` |
 | `calethia:install-aws-on-prem` | Install Calethia in your own AWS account with the one-click runner stack, and understand each stack parameter, such as the Amazon Bedrock settings |
 | `calethia:uninstall-aws-on-prem` | Uninstall Calethia from your AWS account, delete the runner stack, and find the secrets, keys, buckets, and log groups that the uninstall keeps |

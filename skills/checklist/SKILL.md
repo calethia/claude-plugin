@@ -1,6 +1,6 @@
 ---
 name: checklist
-description: Walk a Calethia framework checklist with the user. Use when the user asks what is next for an audit, which checklist items are open, or how to complete, attest, skip, or reopen an item. Reads the checklist through the Calethia MCP server or `calethia checklist show`, names the next open item, routes a requirement item to `calethia:write-policy`, attests an attestable item with `calethia checklist attest`, runs `calethia checklist lint`, and proposes the commit.
+description: Walk a Calethia framework checklist with the user. Use when the user asks what is next for an audit, which checklist items are open, or how to complete, attest, skip, or reopen an item. Also use when the user asks to get ready for an audit, such as "get us ready for SOC 2", for an ordered readiness plan. Reads the checklist through the Calethia MCP server or `calethia checklist show`, names the next open item, routes a requirement item to `calethia:write-policy`, attests an attestable item with `calethia checklist attest`, runs `calethia checklist lint`, and proposes the commit.
 ---
 
 # Work through a framework checklist
@@ -23,6 +23,12 @@ records who stated what and when.
   note, and the evidence. Never invent these values. Run `calethia checklist attest` only when
   the user asks for the attestation.
 - Ask the user before each commit, push, and pull request.
+
+## Readiness review
+
+When the user asks to get ready for an audit, or asks for a plan of the whole checklist, follow
+[readiness.md](readiness.md). The review writes nothing and opens no pull request without the
+user's request.
 
 ## 1. Check the CLI
 

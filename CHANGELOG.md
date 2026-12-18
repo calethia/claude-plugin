@@ -3,6 +3,12 @@
 All notable changes to the Calethia Claude Code plugin. Versions follow semver; the
 current version lives in `.claude-plugin/plugin.json`.
 
+## 0.26.0
+
+- `calethia:checklist` adds a readiness review. It reads every item, reports a stale sync first,
+  orders the open work in phases, names how to close each item, and lists the decisions to confirm
+  with the audit firm. The review writes nothing without your request.
+
 ## 0.25.0
 
 - `calethia:checklist` routes the `requirement_tested` and `endpoint_devices_reported` rule kinds.
