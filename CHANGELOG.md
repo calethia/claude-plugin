@@ -3,6 +3,14 @@
 All notable changes to the Calethia Claude Code plugin. Versions follow semver; the
 current version lives in `.claude-plugin/plugin.json`.
 
+## 0.30.0
+
+- New skill `calethia:review-vendors` runs the annual vendor review. It lists each `vendors/*.py`
+  file, asks for the new report of each expired high-criticality vendor, reads complementary user
+  entity controls from each SOC 2 report, uploads the reports, updates `attestation` and
+  `last_reviewed`, writes and uploads `vendor-review-<date>.md`, and opens one pull request with
+  the vendor changes and the `vendor-review-completed` attestation.
+
 ## 0.29.0
 
 - New skill `calethia:run-ir-tabletop` facilitates an incident response tabletop. It reads the
