@@ -3,6 +3,15 @@
 All notable changes to the Calethia Claude Code plugin. Versions follow semver; the
 current version lives in `.claude-plugin/plugin.json`.
 
+## 0.27.0
+
+- The new `calethia:run-risk-assessment` skill runs the annual risk assessment with you. It reads the
+  scope, connections, vendors, and risk assessment policy, proposes a risk register row by row, and
+  requires fraud risk (CC3.3) and changes since the last assessment (CC3.4). It writes
+  `risk-register-<date>.csv` and `risk-assessment-<date>.md`, uploads both with
+  `calethia evidence upload`, and opens the `risk-assessment-completed` attestation with
+  `calethia checklist attest`.
+
 ## 0.26.0
 
 - `calethia:checklist` adds a readiness review. It reads every item, reports a stale sync first,
