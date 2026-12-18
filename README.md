@@ -18,6 +18,7 @@ policies — grounded in the real `calethia` SDK and CLI, not generic guidance.
 | `calethia:checklist` | Ask what is next on a framework checklist, attest an item with `calethia checklist attest`, lint the checklist files, and get an ordered audit readiness plan |
 | `calethia:answer-pbc-request` | Draft an answer with links for each row of an auditor's request list (CSV or XLSX) from Calethia controls, findings, documents, runs, evidence, and checklist attestations, and write `pbc-response-<date>.csv` |
 | `calethia:run-risk-assessment` | Run the annual risk assessment: propose a risk register row by row, write `risk-register-<date>.csv` and `risk-assessment-<date>.md`, upload both as evidence, and attest `risk-assessment-completed` |
+| `calethia:run-ir-tabletop` | Run an incident response tabletop as timed injects, write `ir-tabletop-<date>.md`, upload it, and attest `incident-response-tabletop-completed` |
 | `calethia:install-aws-on-prem` | Install Calethia in your own AWS account with the one-click runner stack, and understand each stack parameter, such as the Amazon Bedrock settings |
 | `calethia:uninstall-aws-on-prem` | Uninstall Calethia from your AWS account, delete the runner stack, and find the secrets, keys, buckets, and log groups that the uninstall keeps |
 

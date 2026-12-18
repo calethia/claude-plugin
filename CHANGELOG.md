@@ -3,6 +3,13 @@
 All notable changes to the Calethia Claude Code plugin. Versions follow semver; the
 current version lives in `.claude-plugin/plugin.json`.
 
+## 0.29.0
+
+- New skill `calethia:run-ir-tabletop` facilitates an incident response tabletop. It reads the
+  incident response plan, proposes three scenarios that fit the connected stack, runs one as timed
+  injects, writes `ir-tabletop-<date>.md`, uploads it, and attests `incident-response-tabletop-completed`.
+  It offers each action item as an issue draft and creates none unasked.
+
 ## 0.28.0
 
 - The `setup` and `write-policy` skills describe endpoint verification for Google Workspace: the
