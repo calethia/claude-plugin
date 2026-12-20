@@ -54,6 +54,26 @@ gcloud iam service-accounts describe calethia-gws-reader@<project ID>.iam.gservi
 The output of the second command is the client ID of the service account. A client ID is not a
 secret.
 
+## 2a. Enable the required APIs
+
+The connector calls these Google APIs in the project of the service account. If an API is disabled,
+a call to that API returns a 403 error. Calethia marks the capability as failed.
+
+- **Admin SDK API** (`admin.googleapis.com`) for Directory users, groups, organizational units,
+  and roles, and for Reports login activity.
+- **Cloud Identity API** (`cloudidentity.googleapis.com`) for Cloud Identity security settings
+  and optional Endpoint Verification devices.
+- **Gmail API** (`gmail.googleapis.com`) for Gmail settings.
+
+Propose the following command. Run it only after the user approves it. The command changes the
+user's Google Cloud project.
+
+```bash
+gcloud services enable admin.googleapis.com cloudidentity.googleapis.com gmail.googleapis.com --project=<PROJECT_ID>
+```
+
+Replace `<PROJECT_ID>` with the project ID of the service account before you propose the command.
+
 ## 3. Grant domain-wide delegation
 
 No `gcloud` command grants domain-wide delegation. Tell the user to do these steps in the Google
@@ -94,7 +114,10 @@ The CLI reads the key file and sends its text. The `customer_id` field is option
 default names the Workspace of the admin. Calethia checks each scope before it saves the
 connection. Handle the result as step 8.3 of the setup skill states. A refusal line ends with a
 fixed reason code. When the user agrees, compare the delegation of step 3 with the scopes of step
-1, correct it in the Admin console, and offer one retry.
+1, correct it in the Admin console, and offer one retry. For `organization_access_denied`, also
+check the three causes: a scope that is missing from the delegation, an API of step 2a that is
+not enabled, and an admin email that is not a super admin. Never ask the user to paste the key
+contents in the chat.
 
 ## 6. Delete the key file
 
