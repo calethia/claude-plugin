@@ -28,7 +28,7 @@ when it connects:
 - `https://www.googleapis.com/auth/admin.directory.orgunit.readonly`
 - `https://www.googleapis.com/auth/admin.directory.rolemanagement.readonly`
 - `https://www.googleapis.com/auth/admin.reports.audit.readonly`
-- `https://www.googleapis.com/auth/cloud-identity.groups.readonly`
+- `https://www.googleapis.com/auth/cloud-identity.policies.readonly`
 - `https://www.googleapis.com/auth/gmail.settings.basic`
 - `https://www.googleapis.com/auth/cloud-identity.devices.readonly`
 
@@ -85,7 +85,7 @@ Admin console at `https://admin.google.com`:
 4. Enter the scopes of step 1, separated by commas:
 
    ```text
-   https://www.googleapis.com/auth/admin.directory.user.readonly,https://www.googleapis.com/auth/admin.directory.group.readonly,https://www.googleapis.com/auth/admin.directory.orgunit.readonly,https://www.googleapis.com/auth/admin.directory.rolemanagement.readonly,https://www.googleapis.com/auth/admin.reports.audit.readonly,https://www.googleapis.com/auth/cloud-identity.groups.readonly,https://www.googleapis.com/auth/gmail.settings.basic,https://www.googleapis.com/auth/cloud-identity.devices.readonly
+   https://www.googleapis.com/auth/admin.directory.user.readonly,https://www.googleapis.com/auth/admin.directory.group.readonly,https://www.googleapis.com/auth/admin.directory.orgunit.readonly,https://www.googleapis.com/auth/admin.directory.rolemanagement.readonly,https://www.googleapis.com/auth/admin.reports.audit.readonly,https://www.googleapis.com/auth/cloud-identity.policies.readonly,https://www.googleapis.com/auth/gmail.settings.basic,https://www.googleapis.com/auth/cloud-identity.devices.readonly
    ```
 
 5. Select **Authorize**. Add no other scope.
