@@ -3,6 +3,15 @@
 All notable changes to the Calethia Claude Code plugin. Versions follow semver; the
 current version lives in `.claude-plugin/plugin.json`.
 
+## 0.31.0
+
+- New skill `calethia:write-system-description` drafts the SOC 2 system description and management
+  assertion. It runs `calethia document new` when a skeleton is missing. It reads the scope,
+  vendors, people, and policies and calls the Calethia MCP tools. It fills each section with
+  sourced facts only and applies the carve-out method to subservice organizations. It ends each
+  document with an Open questions list. Management approves each document in Documents. The
+  checklist attestation cites the document key.
+
 ## 0.30.0
 
 - New skill `calethia:review-vendors` runs the annual vendor review. It lists each `vendors/*.py`

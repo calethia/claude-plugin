@@ -20,6 +20,7 @@ policies — grounded in the real `calethia` SDK and CLI, not generic guidance.
 | `calethia:run-risk-assessment` | Run the annual risk assessment: propose a risk register row by row, write `risk-register-<date>.csv` and `risk-assessment-<date>.md`, upload both as evidence, and attest `risk-assessment-completed` |
 | `calethia:run-ir-tabletop` | Run an incident response tabletop as timed injects, write `ir-tabletop-<date>.md`, upload it, and attest `incident-response-tabletop-completed` |
 | `calethia:review-vendors` | Run the annual vendor review: list each vendor file, collect new reports for expired high-criticality vendors, upload them, update `attestation` and `last_reviewed`, write `vendor-review-<date>.md`, and attest `vendor-review-completed` |
+| `calethia:write-system-description` | Draft the SOC 2 system description and management assertion from your repository and Calethia. |
 | `calethia:install-aws-on-prem` | Install Calethia in your own AWS account with the one-click runner stack, and understand each stack parameter, such as the Amazon Bedrock settings |
 | `calethia:uninstall-aws-on-prem` | Uninstall Calethia from your AWS account, delete the runner stack, and find the secrets, keys, buckets, and log groups that the uninstall keeps |
 
