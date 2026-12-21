@@ -331,6 +331,7 @@ This WebGL rule demonstrates AI functionality and has no security-framework mapp
 | `calethia.snowflake` | e.g. `account` |
 | `calethia.bloomfire` | knowledge-base checks |
 | `calethia.pagerduty` | `services`, `escalation_policies`, `schedules`, `oncalls`, `users`, `incidents` (see [PagerDuty](#pagerduty-calethiapagerduty)) |
+| `calethia.onepassword` | `list_users`, `list_sign_in_attempts`, `list_mfa_events` (see [1Password](#1password-calethiaonepassword)) |
 | `calethia.sentry` | Organization settings, members and invitations, and project settings (see [Sentry](#sentry-calethiasentry)) |
 | `calethia.intune` | Managed devices and compliance policies (see [Intune](#intune-calethiaintune)) |
 | `calethia.slack` | Workspace, members, apps, retention, authentication policy, and audit log reads (see [Slack](#slack-calethiaslack)) |
@@ -3739,6 +3740,75 @@ baseline, not an Apple end-of-support date. Each default fails a computer with u
 and records the reason in the finding details. When Jamf Pro returns no computers, each
 default records one skip on the `jamf/<host>/collection/computers` resource. The run then
 resolves to NOT_APPLICABLE, never to a pass.
+
+## 1Password (`calethia.onepassword`)
+
+Write zero-argument policies that import the read operation from `calethia.onepassword`.
+Use each model's `to_resource()` method to attach a finding to its record.
+
+| Operation | Return type | Resource type | Fields |
+|-----------|-------------|---------------|--------|
+| `list_users()` | `list[User]` | `ResourceTypes.OnePassword.USER` | `id`, `email`, `display_name`, `state`, `create_time` |
+| `list_sign_in_attempts()` | `list[SignInAttempt]` | `ResourceTypes.OnePassword.SIGN_IN_ATTEMPT` | `timestamp`, `category`, `type`, `target_user_uuid`, `target_user_email` |
+| `list_mfa_events()` | `list[MfaEvent]` | `ResourceTypes.OnePassword.MFA_EVENT` | `timestamp`, `action` (`enblmfa`, `updatmfa`, `disblmfa`), `object_type`, `object_uuid`, `actor_email` |
+
+All three models also expose `account_uuid`. The two event models expose `occurrence` to distinguish identical records.
+The sign-in window is 30 days. The MFA audit window is 90 days.
+
+### Context configuration
+
+Use a platform run with a 1Password connection. The connection needs the account region (`us`, `ca`, `eu`, or `ent`)
+and an Events Reporting token with `signinattempts` and `auditevents`. For the roster, add a Users API client ID
+and secret from an OAuth application with the **Client credentials** grant and **View users** (`users.view`) scope.
+Accounts that use automated provisioning cannot supply a Users API roster.
+
+The SDK context expects the platform to supply a connector bound to the account UUID. The connector uses the connection
+credentials and region to supply the collection. Keep credentials out of policy code. Local `calethia run` rejects 1Password policies.
+
+A missing capability raises `CapabilityUnavailable`. An incomplete or invalid read raises `OnepasswordReadError`.
+The default policies record a skip and an `ERROR`, respectively. Follow the same rule when you handle these exceptions in custom policies.
+Keep user email addresses and display names out of findings.
+
+### Example policy
+
+```python
+from calethia import ResourceTypes, Result, Severity, fail, pass_, policy, result, skip
+from calethia.onepassword import CapabilityUnavailable, list_users
+
+
+@policy(
+    id="custom.onepassword.active_users_have_display_names",
+    name="Active 1Password Users Have Display Names",
+    severity=Severity.LOW,
+    resource_types=[ResourceTypes.OnePassword.USER],
+)
+def check() -> Result:
+    try:
+        users = list_users()
+    except CapabilityUnavailable:
+        # The roster is unavailable (for example not_configured or missing_scope).
+        # No user is evaluated, so the result is NOT_APPLICABLE, never a pass.
+        return result()
+    for user in users:
+        resource = user.to_resource()
+        if user.state != "ACTIVE":
+            skip(resource, "The user is inactive.")
+        elif user.display_name.strip():
+            pass_(resource, "The active user has a display name.")
+        else:
+            fail(resource, "The active user has no display name.")
+    return result()
+```
+
+### Default policies
+
+The SDK ships three High-severity policies in `calethia.policies.onepassword`.
+
+| Policy ID | Check | Partial SOC 2 coverage |
+|-----------|-------|------------------------|
+| `onepassword.sign_ins.use_mfa` | Successful sign-ins use MFA or federation. | CC6.1 |
+| `onepassword.mfa.not_disabled` | The audit window contains no MFA disable events. | CC6.1, CC7.2 |
+| `onepassword.users.are_current_people` | Active users match current people records or active users in Google Workspace, Okta, or Microsoft Entra ID. The policy records `NEEDS_REVIEW` for active users if no source is available. | CC6.2, CC6.3 |
 
 ## AI questions (`calethia.ai`)
 

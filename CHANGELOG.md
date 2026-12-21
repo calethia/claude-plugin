@@ -3,6 +3,11 @@
 All notable changes to the Calethia Claude Code plugin. Versions follow semver; the
 current version lives in `.claude-plugin/plugin.json`.
 
+## 0.32.0
+
+- `calethia:write-policy` now covers 1Password connection requirements, the three read operations and
+  their models, and the three default policies. The reference includes an example roster policy.
+
 ## 0.31.0
 
 - New skill `calethia:write-system-description` drafts the SOC 2 system description and management
