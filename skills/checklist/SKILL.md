@@ -82,6 +82,7 @@ ID, title, and guidance, and say why it is open:
 | reason `no_pull_request` | A commit changed the state file without a merged pull request. Change the file, such as its note, and merge through a pull request. |
 | reason `attribution_unavailable` | Calethia could not find the pull request that merged the file, or its merger. The next sync tries again. If the reason stays, change the file, such as its note, and merge through a pull request. |
 | reason `evidence_unresolved` | No `DocumentRef` of the attestation names an active document of the organization, and no `EvidenceFileRef` names a file that the organization uploaded. Add the document or upload the file to Calethia, or restore an archived document. |
+| reason `signature_missing` | The organization requires attestation signatures, and the attester did not sign the current attestation. A change to the state file makes an earlier signature stale. The attester must sign it; do not sign for them. |
 | `done` | Complete. `basis` is `derived` (a rule) or `attested` (a merged attestation). |
 | `not_applicable` | A merged state file declares that the item does not apply. |
 
