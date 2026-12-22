@@ -28,7 +28,7 @@ If no `linear` record exists, create a key. For any other status, see [Reconnect
 ## Create a read-only key
 
 1. In Linear, open **Settings > Account > Security & Access**. Create a personal API key with **Read** permission only.
-2. Limit the key to the teams that Calethia should read. Calethia sees only the teams that the key can access.
+2. Give the key access to all teams. Calethia sees only the data that the key owner can access.
 3. If Linear blocks key creation, ask an admin to allow **Member API keys** under **Settings > Administration > API** or create the key.
 
 ## Connect the workspace
