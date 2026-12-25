@@ -3927,11 +3927,12 @@ covers.
 
 **These are template-authoring types, not a policy-authoring path.** A narrative control
 is closed by a document, not by a `@policy` — do not scaffold a check that cannot express
-the control. `calethia.documents` is an importable library, and the CLI has no document
-subcommand. Close a narrative control through the Calethia MCP server: the `list_documents`
-tool reads the organization's documents, the `link_document` tool links a Google Drive or
-Confluence document, and the `generate_document` tool generates the SOC 2 document set. The
-write tools need a key with `documents:write`. See [mcp.md](mcp.md#the-document-step) for the
+the control. Write the document in the policy repository: `calethia document new` starts it from
+a template, and `calethia document declare` declares an existing file. Both commands write a
+`PolicyDocument` with its `Covers` mappings, which `calethia.documents` also exports. Through the
+Calethia MCP server, the `list_documents` tool reads the organization's documents, the
+`link_document` tool links a Google Drive or Confluence document, and the `generate_document` tool
+generates the SOC 2 document set. The write tools need a key with `documents:write`. See [mcp.md](mcp.md#the-document-step) for the
 steps and the read-only key case, and `calethia:evaluate-results` for when to reach for a
 document.
 

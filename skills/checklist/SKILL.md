@@ -99,7 +99,8 @@ Choose the work from the `rule` kind and `attestable`:
 - `requirement_tested`: a passing policy test of the requirement closes it. An attestation or
   a document does not close it. Use the `calethia:write-policy` skill with the requirement ID.
 - `document_attests`: an approved narrative document closes it. Use the document step of
-  `calethia:write-policy` to link or generate the document.
+  `calethia:write-policy` to write the document in the policy repository, the preferred route, or to
+  link or generate it.
 - `integration_connected` or `repository_connected`: use `calethia:setup` to connect the system.
 - `engagement_active` or `access_certification_completed`: an administrator records the audit
   engagement or completes an access review in the Calethia dashboard.

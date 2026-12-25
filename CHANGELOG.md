@@ -3,6 +3,16 @@
 All notable changes to the Calethia Claude Code plugin. Versions follow semver; the
 current version lives in `.claude-plugin/plugin.json`.
 
+## 0.33.0
+
+- The document step of `calethia:write-policy` writes policy documents as Python declarations in the
+  policy repository. It starts from a template with `calethia document new` or from an existing file
+  with `calethia document declare`, and it asks before the repository takes over a document from
+  another source. This route needs no `documents:write` scope. The link and generate routes stay.
+- `calethia:write-framework`, `calethia:checklist`, and `calethia:evaluate-results` point to the
+  repository route.
+- `calethia:write-system-description` declares both documents in `documents/*.py`.
+
 ## 0.32.0
 
 - `calethia:write-policy` now covers 1Password connection requirements, the three read operations and

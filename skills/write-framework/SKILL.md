@@ -201,11 +201,14 @@ only when you agree that the control satisfies the requirement, and run
 configured, or the key lacks `frameworks:read`. Say so, and map from the CCF catalog in the
 SDK.
 
-A requirement that a written policy satisfies needs a document, not a policy. After the pack
-syncs, call the `link_document` tool with `frameworks` set to `["custom:<slug>"]` to link a
-Google Drive or Confluence document. Call the `generate_document` tool for the SOC 2 document
-set. Both tools change the organization, so ask the user before each call. A key without
-`documents:write` cannot call either tool. Tell the user that the key is read-only for
+A requirement that a written policy satisfies needs a document, not a policy. Prefer to write the
+document in the policy repository with `calethia document new` or `calethia document declare`, as
+the document step of `calethia:write-policy` describes. `Covers` accepts only the helpers of the
+built-in frameworks, so a declaration cannot name your custom framework. To record the custom
+framework on a document, call the `link_document` tool after the pack syncs, with `frameworks` set
+to `["custom:<slug>"]` and a Google Drive or Confluence document. Call the `generate_document` tool
+for the SOC 2 document set. Both tools change the organization, so ask the user before each call. A
+key without `documents:write` cannot call either tool. Tell the user that the key is read-only for
 documents, and point to **Settings**, then **API Keys**, to create a key with that scope.
 
 ## 6. Commit and open a pull request

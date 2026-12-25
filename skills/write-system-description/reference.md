@@ -3,11 +3,11 @@
 ## Sections and sources (DC 200)
 
 DC 200 is the AICPA guidance for the description criteria of a system description. Each row gives
-the sources that may fill a section of `documents/system-description.md`.
+the sources that may fill a section of the `system-description` prose.
 
 | Section | Sources |
 |---------|---------|
-| Services Provided | `config/calethia.yaml`, `list_documents`, the user |
+| Services Provided | `documents/**/*.py` and their prose, `list_documents`, the user |
 | Principal Service Commitments and System Requirements | Policy files, `list_documents`, the user |
 | System Components, Infrastructure | `list_connections`, `get_setup_status`, `vendors/*.py` of cloud providers |
 | System Components, Software | `list_connections`, `list_policies`, `vendors/*.py` |
@@ -20,6 +20,27 @@ the sources that may fill a section of `documents/system-description.md`.
 | Complementary User Entity Controls | Customer-facing documents, the user |
 | Incidents | The user. Never infer an incident |
 | Significant Changes | The user, the repository history when the user asks for it |
+
+## Declaration
+
+By default, `documents/system_description.py` declares the document, and `body_file` names the
+prose. An existing declaration can have another path, another `body_file`, or an inline `body`:
+keep its form.
+
+```python
+from calethia.documents import PolicyDocument
+
+DOCUMENT = PolicyDocument(
+    key="system-description",
+    title="System Description",
+    owner="Security Team",
+    covers=(),
+    review_months=12,
+    body_file="system-description.md",
+)
+```
+
+`documents/management_assertion.py` has the same form, with the key `management-assertion`.
 
 ## Carve-out method
 

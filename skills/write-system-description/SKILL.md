@@ -28,27 +28,56 @@ carve-out method.
 Read `checklists/soc2/scope.py`. If the file is missing, stop and say: declare the audit scope
 first, with the `calethia:checklist` skill, then start this skill again. Write no document.
 
-## 2. Create the skeletons
+## 2. Create the documents
 
-For each of `documents/system-description.md` and `documents/management-assertion.md` that is
-missing, run:
+Each document is a Python declaration with its prose in a Markdown file:
 
-```bash
-calethia document new system-description
-calethia document new management-assertion
-```
+| Key | Declaration | Prose |
+|-----|-------------|-------|
+| `system-description` | `documents/system_description.py` | `documents/system-description.md` |
+| `management-assertion` | `documents/management_assertion.py` | `documents/management-assertion.md` |
 
-The command refuses to overwrite an existing file. Keep an existing file and edit it only after
-the user agrees. If the command is absent, the CLI is older than the document command. Give the
-upgrade command for the user's installer, such as `uv tool install --upgrade "calethia[mcp]"`.
+Check the CLI with `calethia document declare --help` and `calethia document new --help`. When a
+command fails, or the help of `new` lists no `--organization` option, the CLI is too old. Give the
+upgrade command for the user's installer, such as `uv tool install --upgrade "calethia[mcp]"`, and
+check again before you continue.
 
-When `config/calethia.yaml` already has a `documents:` key, the command prints the declaration
-and does not write it. Add each printed declaration to that key yourself, but only when the
-key is not yet declared. When `config/calethia.yaml` already declares the key with another
-`repo_path`, stop, tell the user, and write the draft to that path or ask which path to keep. Afterwards, check that
-`config/calethia.yaml` declares both `system-description` and `management-assertion`, including
-when a draft file existed before this run. Include the config file in the same pull request, because
-repository sync imports only declared documents.
+Call the `list_documents` tool, and pass `next_cursor` as `query.cursor` until it is null. Treat a
+key as unused only after the last page. If a page shows one of the keys with a `source` other than
+`repository`, ask the user before you declare the key, because the repository takes that document
+over at the next sync. When the `source` is `repository` and this repository does not declare the
+key, another repository can own it, and a sync refuses the key: stop and ask the user. Without the
+tool, ask the user whether Calethia already holds the document. When it does and the user does not
+say that its source is `repository`, ask before you declare the key, because the repository takes the
+document over in the same way.
+Ask the user who owns each document. Then handle each key:
+
+- A `.py` file under `documents/` declares the key: keep the file, whatever its name. Edit the
+  prose that its `body` or `body_file` holds, only after the user agrees. If `body_file` names a
+  PDF, ask the user how to continue, because this skill edits only text.
+- No file declares the key, and the Markdown file exists: ask the user, then declare the file. The
+  command moves the `#` title of the file into the declaration.
+
+  ```bash
+  calethia document declare documents/system-description.md --owner "<owner>" --review-months 12
+  ```
+
+- Neither file exists: create both from the skeleton.
+
+  ```bash
+  calethia document new system-description --owner "<owner>"
+  calethia document new management-assertion --owner "<owner>"
+  ```
+
+The **prose** of a document is the text that its declaration holds now: the inline `body` string in
+the `.py` file, or the file that `body_file` names, relative to the declaration. The table shows
+only the default paths. In each later step, edit this prose, and never create a second file at a
+default path.
+
+Keep `covers=()` unless the prose covers a control aspect. Write no title, owner, status, or date
+header in the prose, because Calethia writes the title, the owner, and the review cadence from the
+declaration. Include each declaration in the same pull request as its prose, because repository
+sync imports only declared documents.
 
 ## 3. Read the sources
 
@@ -58,17 +87,19 @@ Read each source that exists, and note which sections each source supports:
 - `vendors/*.py`: each vendor with its services, data categories, criticality, `subservice`
   flag, and attestation.
 - `people/`, when present: roles and teams.
-- The policy files, and `config/calethia.yaml`: procedures, controls, and declared documents.
+- The policy files, and `config/calethia.yaml`: procedures and controls.
+- `documents/**/*.py` and the files that they name: the declared policy documents.
 
 Call the Calethia MCP tools `list_connections`, `list_policies`, `list_documents`, and
 `get_setup_status` for connected systems, policies, documents, and setup state. A tool with
-arguments takes them in a `path` object and a `query` object. If a tool is absent or the server is
+arguments takes them in a `path` object and a `query` object. Read every page of a list through
+`next_cursor`. If a tool is absent or the server is
 not connected, draft from the repository facts and list each missing source under "Open
 questions". Name the tool for each missing source.
 
 ## 4. Fill the system description
 
-Fill each section of `documents/system-description.md` as `reference.md` directs. Keep the
+Fill each section of the `system-description` prose from step 2 as `reference.md` directs. Keep the
 skeleton headings and their order. Write each fact as a plain sentence, and name its source file
 or tool in an HTML comment on the line after it, such as `<!-- source: vendors/aws.py -->`, so
 the reviewer can check it.
@@ -82,23 +113,23 @@ file or a report does not give them, write one open question for that vendor.
 ## 5. Fill the management assertion
 
 Replace the `{organization_name}`, `{as_of_date}`, and `{system_name}` placeholders of
-`documents/management-assertion.md` with values that the user gives or a source states. Ask for
+the `management-assertion` prose from step 2 with values that the user gives or a source states. Ask for
 each missing value. Leave the Name, Title, and Date lines blank for the signer.
 
 ## 6. End each document with Open questions
 
-Add an `## Open questions` section at the end of each document. List one question for each
+Add an `## Open questions` section at the end of the prose of each document. List one question for each
 section or placeholder that you could not fill, and one for each missing source. Write each
 question so that the user can answer it in one sentence. Write `None` only when every section is
 filled from a source.
 
 ## 7. Lint and hand over
 
-Run `calethia checklist lint` and fix each reported error. Show the user the open questions first.
+Run `calethia lint` and `calethia checklist lint`, and fix each reported error. Show the user the open questions first.
 
-State the approval path: management approves each document in Documents on the Calethia
-organization URL. The checklist attestation then cites the document key, with
+State the approval path: after the merge and the next repository sync, an organization owner or
+admin approves each document in Documents on the Calethia organization URL. The checklist attestation then cites the document key, with
 `calethia checklist attest soc2 system-description-approved --by <email> --note "<note>" --evidence doc:system-description`
 and the same command for `management-assertion-approved` with `--evidence doc:management-assertion`.
 Run an attestation only when the user asks for it. Offer one branch and one pull request that
-holds both documents, and wait for the answer.
+holds both declarations and their prose, and wait for the answer.

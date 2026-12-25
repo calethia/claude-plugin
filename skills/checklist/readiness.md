@@ -38,7 +38,7 @@ The `rule` kind of an item decides its phase and its closing path.
 | 1. Setup | `repository_connected` | Use `calethia:setup` to connect the policy repository. |
 | 1. Setup | `endpoint_devices_reported` | Connect Jamf, Intune, or Google Workspace on its connect page. Then run the policies. |
 | 2. Scope | `scope_declared` | Write `checklists/<slug>/scope.py`. The platform does not read the file yet, so the item stays open. |
-| 3. Documents | `document_attests` | Link or generate the document with `calethia:write-policy`. Then an organization owner or admin approves it. A dashboard upload records the approval of the uploader. |
+| 3. Documents | `document_attests` | Write the document in the policy repository, or link or generate it, with the document step of `calethia:write-policy`. Then an organization owner or admin approves it. A dashboard upload records the approval of the uploader. |
 | 4. Inventories | `requirement_tested` | Use `calethia:write-policy`. Vendor items need `vendors/<slug>.py` files. People items need `people/<slug>.py` files. |
 | 4. Inventories | `requirement_covered` | Use `calethia:write-policy` with the requirement ID from the rule. |
 | 5. Recurring activities | `access_certification_completed` | Complete an access review in the Calethia dashboard. |

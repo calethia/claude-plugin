@@ -304,11 +304,11 @@ available providers).
 Not every uncovered control is closed by a policy. SOC 2 has **narrative controls** —
 ones satisfied by a written policy document rather than by a technical check. For those,
 the answer is a document, not a `calethia new` scaffold. The SDK ships the core SOC 2
-policy document templates in `calethia.documents`. The organization can generate that set,
-or link a policy it already keeps in Google Drive or Confluence and map it to the
+policy document templates in `calethia.documents`. The user can write a document in the policy
+repository from a template or an existing file. The organization can also generate that set, or link a policy it already keeps in Google Drive or Confluence and map it to the
 frameworks it covers. With the MCP server, call the `list_documents` tool to see the
 documents the organization already has, and hand off to `calethia:write-policy` for the
-`generate_document` or `link_document` step.
+document step.
 
 `calethia coverage` reports only what your local policies tag, because it is static
 analysis of the `frameworks=[...]` declarations in your policy files. A control covered
