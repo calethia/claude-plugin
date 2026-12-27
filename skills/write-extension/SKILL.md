@@ -197,7 +197,8 @@ Tell the user what happens next:
 - Customer extensions must be enabled for the organization. Until then, a sync skips both folders.
 - The policy runs in Calethia when its provider is connected. The checklist item completes when the latest run passed for
   at least one resource inside `within_days`. The checklist shows it as done by a customer-written policy.
-- The audit log entry `repository.sync.completed` lists each rejected file with its line and code.
+- `calethia repo status` and the **Repositories** page (`/dashboard/repos`) list each rejected file of the last sync with
+  its line and code. The audit log entry `repository.sync.completed` keeps them for each sync.
 
 ## Remove an extension
 

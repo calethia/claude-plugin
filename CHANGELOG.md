@@ -3,6 +3,11 @@
 All notable changes to the Calethia Claude Code plugin. Versions follow semver; the
 current version lives in `.claude-plugin/plugin.json`.
 
+## 0.36.1
+
+- `calethia:write-extension` points to `calethia repo status` and the Repositories page for the rejected
+  files of the last sync.
+
 ## 0.36.0
 
 - New skill `calethia:write-extension` adds a compliance process that Calethia does not have. It asks for
