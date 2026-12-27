@@ -3,6 +3,11 @@
 All notable changes to the Calethia Claude Code plugin. Versions follow semver; the
 current version lives in `.claude-plugin/plugin.json`.
 
+## 0.35.0
+
+- `calethia:checklist` explains the basis `extension_policy` and the rule `policy_passed`, for items that
+  a policy of a customer extension completes.
+
 ## 0.34.0
 
 - `calethia:fix-policy` explains the lint rules CAL050 to CAL053 for customer extensions and their

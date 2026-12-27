@@ -83,7 +83,7 @@ ID, title, and guidance, and say why it is open:
 | reason `attribution_unavailable` | Calethia could not find the pull request that merged the file, or its merger. The next sync tries again. If the reason stays, change the file, such as its note, and merge through a pull request. |
 | reason `evidence_unresolved` | No `DocumentRef` of the attestation names an active document of the organization, and no `EvidenceFileRef` names a file that the organization uploaded. Add the document or upload the file to Calethia, or restore an archived document. |
 | reason `signature_missing` | The organization requires attestation signatures, and the attester did not sign the current attestation. A change to the state file makes an earlier signature stale. The attester must sign it; do not sign for them. |
-| `done` | Complete. `basis` is `derived` (a rule) or `attested` (a merged attestation). |
+| `done` | Complete. `basis` is `derived` (a Calethia rule), `attested` (a merged attestation), or `extension_policy` (a policy that the organization wrote in an extension). `extension_completion` names that policy. Do not report it as a Calethia policy. |
 | `not_applicable` | A merged state file declares that the item does not apply. |
 
 Also report `sync.last_sync_failed` and each ID in `sync.ignored_item_ids`. Calethia ignores a
@@ -107,6 +107,9 @@ Choose the work from the `rule` kind and `attestable`:
 - `endpoint_devices_reported`: a policy run in the last `within_days` days must report an
   endpoint device from Jamf, Intune, or Google Workspace endpoint verification. A connection
   alone does not close it. Use `calethia:setup` to connect the source, then run the policies.
+- `policy_passed`: an extension of the organization added the item. The policy `policy_id` must pass
+  for at least one resource in its latest run, within the last `within_days` days. Run the policy, and
+  use `calethia:fix-policy` if it fails.
 - `scope_declared`: write `checklists/<slug>/scope.py`. The platform does not read the scope
   file yet, so the item stays open. `calethia checklist lint` checks the file.
 - No rule and `attestable` true: an attestable item. Continue with step 5.
