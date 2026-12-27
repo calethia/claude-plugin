@@ -3,6 +3,11 @@
 All notable changes to the Calethia Claude Code plugin. Versions follow semver; the
 current version lives in `.claude-plugin/plugin.json`.
 
+## 0.34.0
+
+- `calethia:fix-policy` explains the lint rules CAL050 to CAL053 for customer extensions and their
+  record files.
+
 ## 0.33.0
 
 - The document step of `calethia:write-policy` writes policy documents as Python declarations in the
