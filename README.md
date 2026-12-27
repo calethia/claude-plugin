@@ -15,6 +15,7 @@ policies — grounded in the real `calethia` SDK and CLI, not generic guidance.
 | `calethia:linear` | Connect Linear with a read-only key, run hosted starter policies, and fix findings |
 | `calethia:export-controls` | Export every control and its Calethia status for a framework to a local CSV |
 | `calethia:write-framework` | Scaffold and lint a customer-authored compliance framework pack |
+| `calethia:write-extension` | Add a compliance process that Calethia does not have: record types, a policy, a checklist item, tests, and drafts from live systems |
 | `calethia:checklist` | Ask what is next on a framework checklist, attest an item with `calethia checklist attest`, lint the checklist files, and get an ordered audit readiness plan |
 | `calethia:answer-pbc-request` | Draft an answer with links for each row of an auditor's request list (CSV or XLSX) from Calethia controls, findings, documents, runs, evidence, and checklist attestations, and write `pbc-response-<date>.csv` |
 | `calethia:run-risk-assessment` | Run the annual risk assessment: propose a risk register row by row, write `risk-register-<date>.csv` and `risk-assessment-<date>.md`, upload both as evidence, and attest `risk-assessment-completed` |

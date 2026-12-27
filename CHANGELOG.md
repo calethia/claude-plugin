@@ -3,6 +3,13 @@
 All notable changes to the Calethia Claude Code plugin. Versions follow semver; the
 current version lives in `.claude-plugin/plugin.json`.
 
+## 0.36.0
+
+- New skill `calethia:write-extension` adds a compliance process that Calethia does not have. It asks for
+  the process, the people, and the live systems, and scaffolds with `calethia extension new`. It writes
+  the record type, the policy, the checklist entry, and the tests, and runs `calethia lint` and the tests
+  until they pass. It drafts records from live systems with `calethia record draft` only when the user asks.
+
 ## 0.35.0
 
 - `calethia:checklist` explains the basis `extension_policy` and the rule `policy_passed`, for items that
