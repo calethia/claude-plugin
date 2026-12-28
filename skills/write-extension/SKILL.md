@@ -205,7 +205,8 @@ When a connected system lists the things to review, write a draft function so th
 Add `extensions/<extension>/draft.py` with a function that has `@draft(<Class>)` from `calethia.records`. The function
 takes provider contexts and returns a dict of file names without `.py` to records. Take the reviewer and the due date from
 the user, and leave the answer fields unset. A draft refuses an Okta or BambooHR context, because a local run of these
-providers reads no live data.
+providers reads no live data. For PagerDuty, annotate the parameter with `calethia.pagerduty.Context`, which a
+context-form policy also takes. `PagerdutyContext` has no read operations.
 
 Stop there, and tell the user what the command does: it reads the live system on this computer with their
 credentials. Run it only when the user asks:

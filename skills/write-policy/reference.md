@@ -2025,6 +2025,10 @@ read operation:
 Every model has `.to_resource()`. An `EscalationTarget` has `type` and `id`. A
 `coverage_percentage` of `None` means PagerDuty rendered no final schedule for the window.
 
+**Context type.** A context-form policy or a record draft annotates its parameter with
+`calethia.pagerduty.Context`, which has every read operation in the table as a method.
+`PagerdutyContext` is its base class and has no read operations.
+
 **Context configuration.** The PagerDuty context needs two values: `api_key` (a REST API
 v2 key) and `region` (`us` or `eu`, default `us`). The region selects the fixed API host.
 Pass them at run time with `--var api_key=<key> --var region=eu`, or set
