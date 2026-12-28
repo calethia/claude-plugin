@@ -142,7 +142,13 @@ word for word:
         "iam:ListRoleTags",
         "iam:ListAttachedRolePolicies",
         "iam:ListPolicies",
-        "iam:GetPolicyVersion"
+        "iam:GetPolicyVersion",
+        "iam:GetRole",
+        "iam:GetRolePolicy",
+        "iam:GetPolicy",
+        "iam:ListGroups",
+        "iam:ListGroupPolicies",
+        "iam:GetGroupPolicy"
       ],
       "Resource": "*"
     },

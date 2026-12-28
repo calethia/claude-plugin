@@ -3,6 +3,12 @@
 All notable changes to the Calethia Claude Code plugin. Versions follow semver; the
 current version lives in `.claude-plugin/plugin.json`.
 
+## 0.36.5
+
+- The AWS setup references of `calethia:setup` and `calethia:terraform-setup` grant `iam:GetRole`,
+  `iam:GetRolePolicy`, `iam:GetPolicy`, `iam:ListGroups`, `iam:ListGroupPolicies`, and
+  `iam:GetGroupPolicy`, as the CloudFormation template does (CAL-4425).
+
 ## 0.36.4
 
 - `calethia:write-extension` and `calethia:write-policy` name `calethia.pagerduty.Context` for PagerDuty

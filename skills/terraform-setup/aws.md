@@ -94,6 +94,12 @@ resource "aws_iam_role_policy" "calethia" {
           "iam:ListAttachedRolePolicies",
           "iam:ListPolicies",
           "iam:GetPolicyVersion",
+          "iam:GetRole",
+          "iam:GetRolePolicy",
+          "iam:GetPolicy",
+          "iam:ListGroups",
+          "iam:ListGroupPolicies",
+          "iam:GetGroupPolicy",
         ]
         Resource = "*"
       },
