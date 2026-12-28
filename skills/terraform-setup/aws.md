@@ -137,6 +137,15 @@ resource "aws_iam_role_policy" "calethia" {
           "ec2:DescribeImageAttribute",
           "ec2:GetEbsEncryptionByDefault",
           "ec2:GetEbsDefaultKmsKeyId",
+          "ec2:GetManagedPrefixListEntries",
+        ]
+        Resource = "*"
+      },
+      {
+        Sid    = "SSMChecks"
+        Effect = "Allow"
+        Action = [
+          "ssm:DescribeInstanceInformation",
         ]
         Resource = "*"
       },

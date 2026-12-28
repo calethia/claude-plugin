@@ -185,7 +185,16 @@ word for word:
         "ec2:DescribeImages",
         "ec2:DescribeImageAttribute",
         "ec2:GetEbsEncryptionByDefault",
-        "ec2:GetEbsDefaultKmsKeyId"
+        "ec2:GetEbsDefaultKmsKeyId",
+        "ec2:GetManagedPrefixListEntries"
+      ],
+      "Resource": "*"
+    },
+    {
+      "Sid": "SSMChecks",
+      "Effect": "Allow",
+      "Action": [
+        "ssm:DescribeInstanceInformation"
       ],
       "Resource": "*"
     },

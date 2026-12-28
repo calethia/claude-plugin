@@ -3,6 +3,11 @@
 All notable changes to the Calethia Claude Code plugin. Versions follow semver; the
 current version lives in `.claude-plugin/plugin.json`.
 
+## 0.36.6
+
+- `calethia:setup` and `calethia:terraform-setup` grant `ec2:GetManagedPrefixListEntries` and
+  `ssm:DescribeInstanceInformation` in the AWS permissions policy.
+
 ## 0.36.5
 
 - The AWS setup references of `calethia:setup` and `calethia:terraform-setup` grant `iam:GetRole`,
