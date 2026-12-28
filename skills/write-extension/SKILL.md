@@ -79,10 +79,13 @@ A connected system reports a fact, or a person states it and signs it.
 Prefer a connected system when one exists. For example, Jamf Pro knows which laptops exist. Only a person
 knows that a laptop is in the office. A laptop check compares the two.
 
-Tell the user what a signature means here. A record from Git is unsigned, and a Git commit does not sign it.
-The policy sees `signer` as `None`. A policy can require a signature with a check of `signer`, but records
-currently reach Calethia only through Git, so that check fails for every record. Add it only when the
-user accepts that result. Without it, say in the plan that the policy accepts unsigned records.
+Tell the user what a signature means here. The answers that the reviewer signs in the dashboard or through an
+emailed link have a `signer`. A record from Git has `signer` as `None`, and a Git commit does not sign it.
+A policy can require a signature with a check of `signer`, and the record then fails until the reviewer signs it.
+Signing needs a synced record with an answer field and the `attestation_signatures` feature. The "Answer and
+sign a record" section of the page gives the steps. Without the check, say in the plan that the policy accepts
+unsigned records. With the check, leave the answers open in Git, because the reviewer cannot sign answers that the
+record already holds. A local `calethia run` sets every `signer` to `None`, so the check fails there.
 
 ## 4. Scaffold
 

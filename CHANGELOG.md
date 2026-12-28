@@ -3,6 +3,11 @@
 All notable changes to the Calethia Claude Code plugin. Versions follow semver; the
 current version lives in `.claude-plugin/plugin.json`.
 
+## 0.36.2
+
+- `calethia:write-extension` says that a reviewer can sign a record in the dashboard or through an emailed
+  link, and that a record from Git is unsigned.
+
 ## 0.36.1
 
 - `calethia:write-extension` points to `calethia repo status` and the Repositories page for the rejected
