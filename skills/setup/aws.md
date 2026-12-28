@@ -229,7 +229,8 @@ word for word:
         "cloudtrail:DescribeTrails",
         "cloudtrail:ListTrails",
         "cloudtrail:GetTrailStatus",
-        "cloudtrail:GetEventSelectors"
+        "cloudtrail:GetEventSelectors",
+        "cloudtrail:LookupEvents"
       ],
       "Resource": "*"
     },

@@ -181,6 +181,7 @@ resource "aws_iam_role_policy" "calethia" {
           "cloudtrail:ListTrails",
           "cloudtrail:GetTrailStatus",
           "cloudtrail:GetEventSelectors",
+          "cloudtrail:LookupEvents",
         ]
         Resource = "*"
       },
