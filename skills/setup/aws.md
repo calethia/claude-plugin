@@ -358,7 +358,20 @@ word for word:
         "wafv2:GetWebACL",
         "wafv2:GetLoggingConfiguration",
         "wafv2:ListResourcesForWebACL",
-        "wafv2:GetWebACLForResource"
+        "wafv2:GetWebACLForResource",
+        "wafv2:GetRuleGroup",
+        "wafv2:DescribeManagedRuleGroup",
+        "cloudfront:ListDistributionsByWebACLId",
+        "cloudfront:ListDistributionTenantsByCustomization",
+        "elasticloadbalancing:DescribeWebACLAssociation",
+        "elasticloadbalancing:ListProxyWafAssociations",
+        "appsync:ListResourcesForWebACL",
+        "cognito-idp:ListResourcesForWebACL",
+        "apprunner:ListAssociatedServicesForWebAcl",
+        "ec2:DescribeVerifiedAccessInstanceWebAclAssociations",
+        "amplify:ListResourcesForWebACL",
+        "amplifygen3:ListResourcesForWebACL",
+        "bedrock-agentcore:GatewayListResourcesForWebACL"
       ],
       "Resource": "*"
     },
