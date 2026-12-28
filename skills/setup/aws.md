@@ -221,6 +221,7 @@ word for word:
       "Sid": "RDSChecks",
       "Effect": "Allow",
       "Action": [
+        "rds:DescribeDBClusters",
         "rds:DescribeDBInstances"
       ],
       "Resource": "*"

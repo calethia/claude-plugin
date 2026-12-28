@@ -172,6 +172,7 @@ resource "aws_iam_role_policy" "calethia" {
         Sid    = "RDSChecks"
         Effect = "Allow"
         Action = [
+          "rds:DescribeDBClusters",
           "rds:DescribeDBInstances",
         ]
         Resource = "*"
