@@ -3,6 +3,12 @@
 All notable changes to the Calethia Claude Code plugin. Versions follow semver; the
 current version lives in `.claude-plugin/plugin.json`.
 
+## 0.36.3
+
+- `calethia:write-extension` shows a `Completes` entry in `completes=(...)`, and says to install
+  `calethia[dev]` in a virtual environment before the tests.
+- `calethia:checklist` says that the scope item completes after a repository sync applies `scope.py`.
+
 ## 0.36.2
 
 - `calethia:write-extension` says that a reviewer can sign a record in the dashboard or through an emailed

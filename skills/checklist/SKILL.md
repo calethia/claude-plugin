@@ -110,8 +110,8 @@ Choose the work from the `rule` kind and `attestable`:
 - `policy_passed`: an extension of the organization added the item. The policy `policy_id` must pass
   for at least one resource in its latest run, within the last `within_days` days. Run the policy, and
   use `calethia:fix-policy` if it fails.
-- `scope_declared`: write `checklists/<slug>/scope.py`. The platform does not read the scope
-  file yet, so the item stays open. `calethia checklist lint` checks the file.
+- `scope_declared`: write `checklists/<slug>/scope.py`. The item completes after a repository
+  sync applies the file. `calethia checklist lint` checks the file.
 - No rule and `attestable` true: an attestable item. Continue with step 5.
 
 When the user says that an item does not apply, ask for the reason and record it:

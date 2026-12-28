@@ -136,6 +136,23 @@ Edit `extensions/<extension>/checklist.py`. Calethia reads this file and never r
 - `PolicyPassed` names a policy of this extension. `within_days` limits the age of the policy run. The policy itself
   must limit the age of a record.
 
+`Completes` entries go in `completes=(...)`, not in `items`, as in this `checklist.py`. It belongs to the extension
+that `calethia extension new incident_tabletop` creates, and names its sample policy:
+
+```python
+from calethia.checklists import Completes, ExtensionChecklist, PolicyPassed
+
+CHECKLIST = ExtensionChecklist(
+    completes=(
+        Completes(
+            framework="SOC2",
+            item="incident-response-tabletop-completed",
+            rule=PolicyPassed(policy_id="incident_tabletop.review_complete", within_days=30),
+        ),
+    ),
+)
+```
+
 Delete the file when the process completes no checklist item.
 
 ## 8. Write the tests, then run lint and tests
@@ -144,9 +161,21 @@ Test each result that the user described: a complete record passes. A missing re
 record, and a difference from the live system each fail. `policy_records` from `calethia.testing` gives records to the
 policy without a repository. Replace the provider reads with test data.
 
+The tests need `pytest`, which the `dev` extra of the SDK adds. A `uv tool` or `pipx` install does not put `pytest`
+on the path, so install `calethia[dev]` in a virtual environment, as
+<https://docs.calethia.ai/sdk/testing> describes:
+
+```bash
+python3 -m venv .venv
+.venv/bin/pip install 'calethia[dev]'
+```
+
+Each command can run in its own shell, so run the tests with the `pytest` of that environment and do not rely on an
+activation:
+
 ```bash
 calethia lint .
-pytest extensions/<extension>/tests
+.venv/bin/pytest extensions/<extension>/tests
 ```
 
 Fix the cause of each finding, and run both again until both pass. CAL050 to CAL053 are the rules for extensions and
