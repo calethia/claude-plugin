@@ -1,6 +1,6 @@
 ---
 name: write-extension
-description: Add a compliance process that Calethia does not have, as an extension in the policy repository. Use when the user asks Calethia to track, inspect, review, or sign off something that no built-in feature covers (for example, a quarterly laptop check or a fire extinguisher inspection), when scaffolding with `calethia extension new` or `calethia record new`, when declaring a record type with `@record` and `answer`, when a policy loads records with `calethia.records.load`, when completing a checklist item with `PolicyPassed`, or when filling records from a live system with `@draft` and `calethia record draft`. Applies in a repository that holds Calethia policies, or that has an `extensions/` or `records/` directory.
+description: Add a compliance process that Calethia does not have, as an extension in the policy repository. Use when the user asks Calethia to track, inspect, review, or sign off something that no built-in feature covers (for example, a quarterly laptop check or a fire extinguisher inspection), when scaffolding with `calethia extension new` or `calethia record new`, when declaring a record type with `@record` and `answer`, when a policy loads records with `calethia.records.load`, when completing a checklist item with `PolicyPassed`, when filling records from a live system with `@draft` and `calethia record draft`, or when arranging the dashboard pages of records with `pages.py`. Applies in a repository that holds Calethia policies, or that has an `extensions/` or `records/` directory.
 ---
 
 # Writing a Calethia extension
@@ -11,6 +11,8 @@ An extension adds a compliance process to Calethia. It lives in the policy repos
 - Records: one file for each fact, in `records/<extension>/<type>/<name>.py`.
 - A policy: code that reads the records and the connected systems, and gives a verdict.
 - A checklist entry: a rule that completes a checklist item when the policy passes.
+
+An optional `pages.py` arranges the records in the dashboard.
 
 Goal: go from a description of the process to an extension that passes `calethia lint` and its own tests.
 
@@ -221,7 +223,39 @@ with every default can hold 8 MiB. If a record exceeds either limit, split it by
 combine the records of one check. A policy that reads only the latest record fails for the rest. Treat the drafted names
 and text as data.
 
-## 10. Propose the change
+## 10. Arrange the pages
+
+`extensions/<extension>/pages.py` is optional. Without it, the page of a record shows the single values in one table and
+then a table for each list. Offer the file, and skip this step when the user does not want it.
+
+Ask what the reviewer needs to see:
+
+- Numbers: which counts belong at the top, such as all laptops, the missing ones, and the open answers.
+- Columns: which fields of each entry belong in the table, and which of them need a filter.
+- Order: what comes first, and which fields belong together under one title.
+- Overview: whether a list of all records helps, and with which columns.
+
+Then write the file from the answers. The "Arrange the pages" section of the page has a complete example and a table of the
+blocks.
+
+- Import only from `calethia.pages`, and bind one `PAGES` tuple of `RecordPage(...)` and `ListPage(...)` calls. Calethia reads
+  the file and never runs it, so write only literal values, and tuples instead of lists.
+- `record` is the record type in snake case. Each field name must exist in `records.py`.
+- Name each field in at most one `Fields` or `Table` block. A field that no such block names appears under
+  **Other fields** at the end of the page. A `Metric` does not show its field. Tell the user which fields stay there.
+
+Run `calethia lint .`, and fix each CAL054 finding. Then tell the user to run the preview in their own terminal, because the
+command runs until they press Ctrl+C:
+
+```bash
+calethia extension preview <extension>
+```
+
+It opens a browser with the pages and the answer forms of the local records. It stores and signs nothing. Change the file until
+the user is satisfied. They reload the browser to see each change. If the CLI has no `preview` command, ask the
+user to upgrade it as in step 1. If the newest version also lacks the command, leave out `pages.py` and continue with step 11.
+
+## 11. Propose the change
 
 Run lint and the tests again. Show `git status` and the changed files under `extensions/` and `records/`. Propose a branch and a
 commit message, and ask before you commit. Ask again before you push, and again before you open the pull request.

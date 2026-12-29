@@ -3,6 +3,11 @@
 All notable changes to the Calethia Claude Code plugin. Versions follow semver; the
 current version lives in `.claude-plugin/plugin.json`.
 
+## 0.38.0
+
+- `calethia:write-extension` asks which numbers, columns, and order the reviewer needs, writes the optional `pages.py` of
+  an extension, and tells the user to run `calethia extension preview`.
+
 ## 0.37.0
 
 - `calethia:fix-policy` explains the lint rule CAL054 for the `pages.py` of a customer extension.
