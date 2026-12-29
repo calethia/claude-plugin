@@ -3,6 +3,12 @@
 All notable changes to the Calethia Claude Code plugin. Versions follow semver; the
 current version lives in `.claude-plugin/plugin.json`.
 
+## 0.36.7
+
+- The AWS role setup of `calethia:setup` and `calethia:terraform-setup` grants `lambda:ListAliases` and
+  `lambda:GetFunctionUrlConfig`, which the built-in Lambda policies need to read the versions behind an alias
+  and the auth type of a function URL.
+
 ## 0.36.6
 
 - `calethia:setup` and `calethia:terraform-setup` grant `ec2:GetManagedPrefixListEntries` and

@@ -321,7 +321,9 @@ word for word:
         "lambda:GetFunction",
         "lambda:GetPolicy",
         "lambda:ListTags",
-        "lambda:GetFunctionConcurrency"
+        "lambda:GetFunctionConcurrency",
+        "lambda:ListAliases",
+        "lambda:GetFunctionUrlConfig"
       ],
       "Resource": "*"
     },

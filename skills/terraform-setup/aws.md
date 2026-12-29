@@ -273,6 +273,8 @@ resource "aws_iam_role_policy" "calethia" {
           "lambda:GetPolicy",
           "lambda:ListTags",
           "lambda:GetFunctionConcurrency",
+          "lambda:ListAliases",
+          "lambda:GetFunctionUrlConfig",
         ]
         Resource = "*"
       },
