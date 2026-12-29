@@ -365,6 +365,7 @@ word for word:
         "backup:DescribeBackupVault",
         "backup:GetBackupVaultAccessPolicy",
         "backup:ListBackupPlans",
+        "backup:ListBackupSelections",
         "backup:GetBackupPlan"
       ],
       "Resource": "*"

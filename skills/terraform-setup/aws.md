@@ -316,6 +316,7 @@ resource "aws_iam_role_policy" "calethia" {
           "backup:DescribeBackupVault",
           "backup:GetBackupVaultAccessPolicy",
           "backup:ListBackupPlans",
+          "backup:ListBackupSelections",
           "backup:GetBackupPlan",
         ]
         Resource = "*"
