@@ -182,6 +182,7 @@ word for word:
         "ec2:DescribeVolumes",
         "ec2:DescribeSnapshots",
         "ec2:DescribeSecurityGroups",
+        "ec2:DescribeLaunchTemplateVersions",
         "ec2:DescribeImages",
         "ec2:DescribeImageAttribute",
         "ec2:GetEbsEncryptionByDefault",
@@ -297,6 +298,7 @@ word for word:
       "Action": [
         "eks:ListClusters",
         "eks:DescribeCluster",
+        "eks:DescribeClusterVersions",
         "eks:ListNodegroups",
         "eks:DescribeNodegroup"
       ],
