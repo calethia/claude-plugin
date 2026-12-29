@@ -178,7 +178,7 @@ calethia lint .
 .venv/bin/pytest extensions/<extension>/tests
 ```
 
-Fix the cause of each finding, and run both again until both pass. CAL050 to CAL053 are the rules for extensions and
+Fix the cause of each finding, and run both again until both pass. CAL050 to CAL054 are the rules for extensions and
 records. `calethia:fix-policy` explains each rule. When a rule and the plan conflict, change the plan with the user.
 
 A local run reads live systems with the user's credentials and stores no evidence. Offer it, and run it only when the

@@ -1,6 +1,6 @@
 ---
 name: fix-policy
-description: Diagnose and fix failing Calethia policies. Use when `calethia lint` reports CAL001–CAL053 findings, when `calethia run` shows FAIL, ERROR, or NEEDS_REVIEW results (including AI policies that use calethia.ai), when a calethia CI lint step fails, or when the user asks why a compliance policy is failing. Covers static lint fixes, distinguishing real violations (FAIL) from execution problems (ERROR, e.g. missing credentials), and remediation — without ever weakening a check to make a failure disappear.
+description: Diagnose and fix failing Calethia policies. Use when `calethia lint` reports CAL001–CAL054 findings, when `calethia run` shows FAIL, ERROR, or NEEDS_REVIEW results (including AI policies that use calethia.ai), when a calethia CI lint step fails, or when the user asks why a compliance policy is failing. Covers static lint fixes, distinguishing real violations (FAIL) from execution problems (ERROR, e.g. missing credentials), and remediation — without ever weakening a check to make a failure disappear.
 ---
 
 # Fixing Failing Calethia Policies
@@ -116,6 +116,7 @@ Text format is `path:line:col: CODE severity: message` with optional `Suggestion
 | CAL051 | error | no | `extensions/<name>/records.py` declares a record type that Calethia cannot read → correct the class or the field at the line |
 | CAL052 | error | no | `extensions/<name>/checklist.py` is not valid → correct the declaration at the line |
 | CAL053 | error | no | A file under `records/` is not a valid record of a declared type → correct the value or move the file to `records/<extension>/<type>/<name>.py`. Never invent a record value; ask the user for it |
+| CAL054 | error | no | `extensions/<name>/pages.py` is not valid, or it names a record type or field that `records.py` does not declare → correct the page at the line |
 
 When a lint run mixes fixable and non-fixable findings: run `--fix` once for the
 fixable ones, then address the rest individually and explain each.

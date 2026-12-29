@@ -3,6 +3,10 @@
 All notable changes to the Calethia Claude Code plugin. Versions follow semver; the
 current version lives in `.claude-plugin/plugin.json`.
 
+## 0.37.0
+
+- `calethia:fix-policy` explains the lint rule CAL054 for the `pages.py` of a customer extension.
+
 ## 0.36.7
 
 - The AWS role setup of `calethia:setup` and `calethia:terraform-setup` grants `lambda:ListAliases` and
