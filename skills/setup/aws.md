@@ -188,6 +188,7 @@ word for word:
         "ec2:GetEbsEncryptionByDefault",
         "ec2:GetEbsDefaultKmsKeyId",
         "ec2:GetManagedResourceVisibility",
+        "ec2:DescribeFastLaunchImages",
         "ec2:GetManagedPrefixListEntries"
       ],
       "Resource": "*"

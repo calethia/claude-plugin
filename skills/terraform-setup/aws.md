@@ -139,6 +139,7 @@ resource "aws_iam_role_policy" "calethia" {
           "ec2:GetEbsEncryptionByDefault",
           "ec2:GetEbsDefaultKmsKeyId",
           "ec2:GetManagedResourceVisibility",
+          "ec2:DescribeFastLaunchImages",
           "ec2:GetManagedPrefixListEntries",
         ]
         Resource = "*"
