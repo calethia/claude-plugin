@@ -83,15 +83,19 @@ policy repository. Without one, use `calethia:setup`. Run each command at the re
 
    The command writes `documents/access_control_policy.py` and
    `documents/access-control-policy.md`. `calethia document new --help` lists the templates, and
-   `--key` sets another document key. For a `.md` or `.pdf` file that exists, move the file under
-   `documents/` and declare it. The file name without its extension becomes the key:
+   `--key` sets another document key. For a `.md` or `.pdf` file that exists, `declare` takes the
+   key from the file name without its extension. Ask the user, move the file under `documents/`,
+   name it after the key from step 2, and declare it. To keep another file name, repeat step 2 for
+   that name first, because it becomes the key:
 
    ```bash
    calethia document declare documents/access-control.md --owner "<owner>" --review-months 12
    ```
 
-   When no template fits, write the prose to a `.md` file under `documents/` and declare that
-   file. Ask the user for the organization name and the owner. Never invent them.
+   When no template fits, write the prose to `documents/<key>.md`, with the key from step 2, and
+   declare that file. Never overwrite a file under `documents/`, with a move or with new prose. If
+   the destination exists, ask the user whether to keep that file or to choose another key. Ask the
+   user for the organization name and the owner. Never invent them.
 4. Edit the prose and the declaration with the user. A declaration looks like this:
 
    ```python

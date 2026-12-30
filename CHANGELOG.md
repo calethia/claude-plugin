@@ -3,6 +3,12 @@
 All notable changes to the Calethia Claude Code plugin. Versions follow semver; the
 current version lives in `.claude-plugin/plugin.json`.
 
+## 0.38.1
+
+- `calethia:write-system-description` uses the draft that an older `documents:` entry of `config/calethia.yaml` names by
+  `repo_path`, and does not start a skeleton in its place.
+- `calethia:write-policy` names an existing document file after the checked key before `calethia document declare`.
+
 ## 0.38.0
 
 - `calethia:write-extension` asks which numbers, columns, and order the reviewer needs, writes the optional `pages.py` of

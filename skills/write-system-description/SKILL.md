@@ -55,14 +55,24 @@ Ask the user who owns each document. Then handle each key:
 - A `.py` file under `documents/` declares the key: keep the file, whatever its name. Edit the
   prose that its `body` or `body_file` holds, only after the user agrees. If `body_file` names a
   PDF, ask the user how to continue, because this skill edits only text.
-- No file declares the key, and the Markdown file exists: ask the user, then declare the file. The
-  command moves the `#` title of the file into the declaration.
+- No file declares the key, and the `documents:` section of `config/calethia.yaml` has an entry
+  with that `document_key`: the file at its `repo_path` is the draft. Never create a skeleton for
+  this key. If the file is missing or is not Markdown, ask the user how to continue. Otherwise ask
+  the user, move the file to the Markdown path in the table, and declare it with the command below.
+  When a different file is already at that path, ask the user which draft to keep. Copy the
+  `title` of the entry into the declaration, and pass its `review_interval_months` as
+  `--review-months`. A sync refuses the `documents:` section, so declare each other entry by the
+  repository route in [the document step](../write-policy/mcp.md#the-document-step), with its
+  `document_key` as the key and its own `title` and `review_interval_months`, and then remove the
+  section.
+- No file or entry declares the key, and the Markdown file exists: ask the user, then declare the
+  file. The command moves the `#` title of the file into the declaration.
 
   ```bash
   calethia document declare documents/system-description.md --owner "<owner>" --review-months 12
   ```
 
-- Neither file exists: create both from the skeleton.
+- No file or entry declares the key, and no Markdown file exists: create it from the skeleton.
 
   ```bash
   calethia document new system-description --owner "<owner>"
