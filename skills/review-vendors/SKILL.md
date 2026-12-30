@@ -41,7 +41,8 @@ Uploading needs a credential with the `evidence:write` scope.
 ## 2. List the vendors
 
 Read each `vendors/*.py` file of the policy repository. If the directory is absent or empty, stop
-and say: run `calethia vendor new <slug>` for each vendor, then start the review again.
+and say: run `calethia vendor new <slug>` for each vendor, or `calethia vendor import FILE.csv` for a
+register in a spreadsheet, then start the review again.
 
 Show one table row for each vendor: slug, name, criticality, report location (`report_url` or
 `none`), attestation kind (or `none`), report period (`period_start` to `period_end`, with `unknown`

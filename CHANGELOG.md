@@ -3,6 +3,11 @@
 All notable changes to the Calethia Claude Code plugin. Versions follow semver; the
 current version lives in `.claude-plugin/plugin.json`.
 
+## 0.39.2
+
+- `calethia:review-vendors` names `calethia vendor import` for a repository without vendor files. The
+  command needs an SDK release after 0.27.0.
+
 ## 0.39.1
 
 - The `calethia:review-vendors` reference documents the optional Trust Center subprocessor
