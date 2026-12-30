@@ -2,8 +2,7 @@
 
 ## Vendor file fields
 
-A vendor file `vendors/<slug>.py` holds one `Vendor(...)` literal. The review reads and edits
-these fields:
+A vendor file `vendors/<slug>.py` holds one `Vendor(...)` literal.
 
 | Field | Use in the review |
 |-------|-------------------|
@@ -11,10 +10,13 @@ these fields:
 | `criticality` | `high`, `medium`, or `low`. High criticality vendors need a current report |
 | `report_url` | Optional. The https page where the vendor offers its report, or `None`. It stays when `attestation` is `None` |
 | `attestation` | `VendorAttestation(kind, period_start, period_end, expires_on, evidence)` or `None`. `period_start` and `expires_on` are optional |
+| `subprocessor` | Optional `Subprocessor(...)` disclosure for the Trust Center, or `None`. Leave it as authored during the review |
 | `dpa` | `EvidenceFileRef("<sha256>")` when signed, or `None` |
 | `last_reviewed` | Set to the review date |
 
-A vendor file accepts only these imports: `from datetime import date`, `from calethia.vendors import Vendor, VendorAttestation`, and `from calethia.checklists import EvidenceFileRef`. `attestation.kind` is `soc2_type1`, `soc2_type2`, `iso27001`, or `other`. `period_start` and
+A vendor file accepts imports of `date` from `datetime`, `Subprocessor`, `Vendor`, and
+`VendorAttestation` from `calethia.vendors`, and `EvidenceFileRef` from `calethia.checklists`.
+`attestation.kind` is `soc2_type1`, `soc2_type2`, `iso27001`, or `other`. `period_start` and
 `period_end` are the first and last day the report covers, and `period_start` must not be after
 `period_end`. `expires_on` is the expiry date that the report or the vendor states, such as the end date of
 an ISO 27001 certificate. Omit an optional date that is unknown. `report_url` must not hold a user

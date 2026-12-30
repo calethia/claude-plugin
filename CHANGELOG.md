@@ -3,6 +3,11 @@
 All notable changes to the Calethia Claude Code plugin. Versions follow semver; the
 current version lives in `.claude-plugin/plugin.json`.
 
+## 0.39.1
+
+- The `calethia:review-vendors` reference documents the optional Trust Center subprocessor
+  disclosure and tells reviewers to leave it as authored.
+
 ## 0.39.0
 
 - `calethia:review-vendors` shows the report location, period, and expiry of each vendor, gives the location when it asks
