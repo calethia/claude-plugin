@@ -3,6 +3,13 @@
 All notable changes to the Calethia Claude Code plugin. Versions follow semver; the
 current version lives in `.claude-plugin/plugin.json`.
 
+## 0.39.0
+
+- `calethia:review-vendors` shows the report location, period, and expiry of each vendor, gives the location when it asks
+  for a new report, and records `report_url`, `period_start`, and `expires_on`. A stated `expires_on` sets the expiry.
+  Otherwise the report expires twelve months after `period_end`. The user still visits the vendor site and accepts any
+  terms. The new fields need an SDK release after 0.27.0.
+
 ## 0.38.1
 
 - `calethia:write-system-description` uses the draft that an older `documents:` entry of `config/calethia.yaml` names by
