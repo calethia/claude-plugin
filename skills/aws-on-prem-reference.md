@@ -56,7 +56,7 @@ those values. The console shows the other parameters on the quick-create page.
 | `Domain` | empty | For `custom-domain` only: a dedicated subdomain, such as `calethia.example.com`, with no SES identity in this account and Region. |
 | `EmailDnsRecords` | `customer-creates` | For `custom-domain` only: who creates the DKIM CNAME records. `stack-creates` needs `EmailHostedZoneId`. |
 | `EmailHostedZoneId` | empty | For `stack-creates` only: the ID of the public Route 53 hosted zone in this account. |
-| `CustomerSignIn` | `off` | `required` configures the customer's own OpenID Connect identity provider. It needs the next four values and `EmailSender=custom-domain`. This release stores the setting, but people still sign in as before. For an existing install, upgrade first, then set `required` in a second stack update. |
+| `CustomerSignIn` | `off` | `required` configures the customer's own OpenID Connect identity provider. It needs the next four values and `EmailSender=custom-domain`. Keep `off` in this release: `required` refuses every person and auditor, because the dashboard has no page for the identity provider sign-in yet. For an existing install, upgrade first, then set `required` in a second stack update. |
 | `IdentityProviderIssuer` | empty | For `required` only: the issuer URL. It starts with `https://` and has no query or fragment. |
 | `IdentityProviderClientId` | empty | For `required` only: the client ID that the identity provider issued. |
 | `IdentityProviderClientSecretArn` | empty | For `required` only: the full ARN of a Secrets Manager secret in this account and Region that holds the client secret as plain text. Never copy the client secret into the chat. |
