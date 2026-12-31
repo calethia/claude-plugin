@@ -56,6 +56,11 @@ those values. The console shows the other parameters on the quick-create page.
 | `Domain` | empty | For `custom-domain` only: a dedicated subdomain, such as `calethia.example.com`, with no SES identity in this account and Region. |
 | `EmailDnsRecords` | `customer-creates` | For `custom-domain` only: who creates the DKIM CNAME records. `stack-creates` needs `EmailHostedZoneId`. |
 | `EmailHostedZoneId` | empty | For `stack-creates` only: the ID of the public Route 53 hosted zone in this account. |
+| `CustomerSignIn` | `off` | `required` configures the customer's own OpenID Connect identity provider. It needs the next four values and `EmailSender=custom-domain`. This release stores the setting, but people still sign in as before. For an existing install, upgrade first, then set `required` in a second stack update. |
+| `IdentityProviderIssuer` | empty | For `required` only: the issuer URL. It starts with `https://` and has no query or fragment. |
+| `IdentityProviderClientId` | empty | For `required` only: the client ID that the identity provider issued. |
+| `IdentityProviderClientSecretArn` | empty | For `required` only: the full ARN of a Secrets Manager secret in this account and Region that holds the client secret as plain text. Never copy the client secret into the chat. |
+| `FirstAdminEmail` | empty | For `required` only: the email address of the first administrator. |
 | `SetupAction` | `install` | `install` runs setup at create and on each update. A stack update to `uninstall` removes Calethia before a stack delete. A stack create with `uninstall` fails. |
 | `BedrockEnabled` | `false` | `true` lets organization admins choose Claude models on Amazon Bedrock. See "Amazon Bedrock". |
 | `BedrockRegion` | empty | The Bedrock Region. Empty uses the install Region. See "Amazon Bedrock". |
@@ -171,6 +176,7 @@ non-empty `ResourceSuffix` uses `/calethia/install/state-<ResourceSuffix>`.
 | Code | Meaning | Recovery |
 |------|---------|----------|
 | `setup_config_invalid` | A stack value failed validation. Setup changed nothing. | Launch from a new Settings link and keep the prefilled values. |
+| `setup_config_invalid_identity_provider_client_secret_arn` | The client secret is missing, scheduled for deletion, has no current version, or uses an unsupported key. The value can also be a partial ARN or name another account or Region. | Enter the full ARN of a secret in this account and Region. For a customer managed key, set the key ARN on the secret. Then repeat the stack operation. |
 | `setup_runner_not_registered` | The runner did not register within 10 minutes. An expired token is a common cause. | Read the runner log group. Choose **Renew** in Settings and launch again. |
 | `setup_state_backend_failed` | Setup could not create or adopt the setup state bucket or its KMS key. A suffix such as `_key_pending_deletion` names the key state. | Check service control policies and the bucket owner. Then launch again. |
 | `setup_package_fetch_failed` | The download of the release failed. | Check the NAT path of the runner VPC to Amazon S3 in `us-east-1`. Then launch again. |
