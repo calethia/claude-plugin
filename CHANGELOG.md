@@ -3,6 +3,13 @@
 All notable changes to the Calethia Claude Code plugin. Versions follow semver; the
 current version lives in `.claude-plugin/plugin.json`.
 
+## 0.40.0
+
+- `calethia:write-system-description` no longer attests to `system-description-approved` and
+  `management-assertion-approved`. The approval of each document in Calethia completes its item. The skill fills the
+  Name and Title lines of the management assertion before the approval, and writes no date.
+- `calethia:checklist` explains the rule `document_approved`, and the readiness plan puts it in the documents phase.
+
 ## 0.39.3
 
 - `calethia:write-policy` describes the 1Password Events Reporting OAuth application and the new fields of

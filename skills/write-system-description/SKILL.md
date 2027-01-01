@@ -124,7 +124,9 @@ file or a report does not give them, write one open question for that vendor.
 
 Replace the `{organization_name}`, `{as_of_date}`, and `{system_name}` placeholders of
 the `management-assertion` prose from step 2 with values that the user gives or a source states. Ask for
-each missing value. Leave the Name, Title, and Date lines blank for the signer.
+each missing value. Ask for the name and title of the person who makes the assertion, and fill
+the Name and Title lines before the approval. Write no date, because Calethia records the approval
+date. Remove the `Date:` line from a draft that an earlier version made.
 
 ## 6. End each document with Open questions
 
@@ -138,8 +140,9 @@ filled from a source.
 Run `calethia lint` and `calethia checklist lint`, and fix each reported error. Show the user the open questions first.
 
 State the approval path: after the merge and the next repository sync, an organization owner or
-admin approves each document in Documents on the Calethia organization URL. The checklist attestation then cites the document key, with
-`calethia checklist attest soc2 system-description-approved --by <email> --note "<note>" --evidence doc:system-description`
-and the same command for `management-assertion-approved` with `--evidence doc:management-assertion`.
-Run an attestation only when the user asks for it. Offer one branch and one pull request that
-holds both declarations and their prose, and wait for the answer.
+admin approves each document in Documents on the Calethia organization URL. The approval completes
+the checklist items `system-description-approved` and `management-assertion-approved`, unless the
+document has an open contradiction. Resolve each contradiction to complete the item. A later edit
+makes a new version and opens the item again until that version is approved, so finish every edit
+before the approval. Offer one branch and one pull request that holds both declarations and their
+prose, and wait for the answer.

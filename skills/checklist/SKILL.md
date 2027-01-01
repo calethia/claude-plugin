@@ -101,6 +101,10 @@ Choose the work from the `rule` kind and `attestable`:
 - `document_attests`: an approved narrative document closes it. Use the document step of
   `calethia:write-policy` to write the document in the policy repository, the preferred route, or to
   link or generate it.
+- `document_approved`: the approval of the document with the key `document_key` closes it, when the
+  document has no open contradiction. Use the
+  `calethia:write-system-description` skill to write the document. An organization owner or admin
+  then approves it in Documents. A new version opens the item again until it is approved.
 - `integration_connected` or `repository_connected`: use `calethia:setup` to connect the system.
 - `engagement_active` or `access_certification_completed`: an administrator records the audit
   engagement or completes an access review in the Calethia dashboard.
