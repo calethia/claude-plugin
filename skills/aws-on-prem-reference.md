@@ -61,6 +61,7 @@ those values. The console shows the other parameters on the quick-create page.
 | `IdentityProviderClientId` | empty | For `required` only: the client ID that the identity provider issued. |
 | `IdentityProviderClientSecretArn` | empty | For `required` only: the full ARN of a Secrets Manager secret in this account and Region that holds the client secret as plain text. Never copy the client secret into the chat. |
 | `FirstAdminEmail` | empty | For `required` only: the email address of the first administrator. |
+| `MemberAuthority` | `control` | Who decides the members of the install. `install` needs `CustomerSignIn=required`. Keep `control` in this release, because the dashboard does not support `install` yet. |
 | `AccessDomain` | empty | A domain that the customer owns, outside `calethia.ai`. The install then also answers at `<slug>.<AccessDomain>` behind an AWS load balancer. This release serves only the health and trust pages there. The customer creates the DNS record. For an existing install, upgrade first, then set it in a second stack update. |
 | `AccessCertificateArn` | empty | With `AccessDomain` only: the ARN of an issued ACM certificate in this account and Region that covers `<slug>.<AccessDomain>`. |
 | `AccessScheme` | `internal` | With `AccessDomain` only: `internal` is reachable only from the customer's own network. `internet-facing` has public addresses. A change replaces the load balancer, and the customer must update the DNS record. |
