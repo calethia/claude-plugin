@@ -3,6 +3,12 @@
 All notable changes to the Calethia Claude Code plugin. Versions follow semver; the
 current version lives in `.claude-plugin/plugin.json`.
 
+## 0.39.3
+
+- `calethia:write-policy` describes the 1Password Events Reporting OAuth application and the new fields of
+  `SignInAttempt` and `MfaEvent`. The fields need an SDK release after 0.27.0. A custom policy that reads
+  `category`, `type`, `target_user_uuid`, `target_user_email`, `object_type`, or `object_uuid` must change.
+
 ## 0.39.2
 
 - `calethia:review-vendors` names `calethia vendor import` for a repository without vendor files. The

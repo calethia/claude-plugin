@@ -3753,17 +3753,21 @@ Use each model's `to_resource()` method to attach a finding to its record.
 | Operation | Return type | Resource type | Fields |
 |-----------|-------------|---------------|--------|
 | `list_users()` | `list[User]` | `ResourceTypes.OnePassword.USER` | `id`, `email`, `display_name`, `state`, `create_time` |
-| `list_sign_in_attempts()` | `list[SignInAttempt]` | `ResourceTypes.OnePassword.SIGN_IN_ATTEMPT` | `timestamp`, `category`, `type`, `target_user_uuid`, `target_user_email` |
-| `list_mfa_events()` | `list[MfaEvent]` | `ResourceTypes.OnePassword.MFA_EVENT` | `timestamp`, `action` (`enblmfa`, `updatmfa`, `disblmfa`), `object_type`, `object_uuid`, `actor_email` |
+| `list_sign_in_attempts()` | `list[SignInAttempt]` | `ResourceTypes.OnePassword.SIGN_IN_ATTEMPT` | `timestamp`, `result`, `reason`, `stage`, `user_id`, `user_email` |
+| `list_mfa_events()` | `list[MfaEvent]` | `ResourceTypes.OnePassword.MFA_EVENT` | `timestamp`, `action` (`user.mfa.create`, `user.mfa.update`, `user.mfa.disable`, `account.mfa.disable`), `target_id`, `actor_email` |
 
 All three models also expose `account_uuid`. The two event models expose `occurrence` to distinguish identical records.
 The sign-in window is 30 days. The MFA audit window is 90 days.
 
+The `reason`, `stage`, `user_id`, and `user_email` fields of a `SignInAttempt` are `None` when 1Password sends no value. A successful sign-in has `result` `success`. A `stage` of `mfa`
+shows MFA. A `stage` of `credentials` can be a federated sign-in or a sign-in without MFA, so record `needs_review()` for it.
+The prefix of an `MfaEvent` action shows whether `target_id` names a user or the account.
+
 ### Context configuration
 
 Use a platform run with a 1Password connection. The connection needs the account region (`us`, `ca`, `eu`, or `ent`)
-and an Events Reporting token with `signinattempts` and `auditevents`. For the roster, add a Users API client ID
-and secret from an OAuth application with the **Client credentials** grant and **View users** (`users.view`) scope.
+and the client ID and secret of an Events Reporting OAuth application with the **View audit events** (`audit-events.view`) scope.
+For the roster, add the client ID and secret of a separate Users API OAuth application with the **Client credentials** grant and **View users** (`users.view`) scope.
 Accounts that use automated provisioning cannot supply a Users API roster.
 
 The SDK context expects the platform to supply a connector bound to the account UUID. The connector uses the connection
@@ -3810,8 +3814,8 @@ The SDK ships three High-severity policies in `calethia.policies.onepassword`.
 
 | Policy ID | Check | Partial SOC 2 coverage |
 |-----------|-------|------------------------|
-| `onepassword.sign_ins.use_mfa` | Successful sign-ins use MFA or federation. | CC6.1 |
-| `onepassword.mfa.not_disabled` | The audit window contains no MFA disable events. | CC6.1, CC7.2 |
+| `onepassword.sign_ins.use_mfa` | Successful sign-ins reach the `mfa` stage. Any other stage records `NEEDS_REVIEW`. | CC6.1 |
+| `onepassword.mfa.not_disabled` | The audit window contains no `user.mfa.disable` or `account.mfa.disable` events. | CC6.1, CC7.2 |
 | `onepassword.users.are_current_people` | Active users match current people records or active users in Google Workspace, Okta, or Microsoft Entra ID. The policy records `NEEDS_REVIEW` for active users if no source is available. | CC6.2, CC6.3 |
 
 ## AI questions (`calethia.ai`)
